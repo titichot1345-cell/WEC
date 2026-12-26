@@ -1,0 +1,34 @@
+name: WEC baseline CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wec-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  baseline:
+    name: Baseline tests and evidence validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout (pinned upstream release)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check runtime
+        run: python3 --version
+      - name: Baseline guardrails
+        run: python3 tools/check_baseline.py
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate research registry
+        run: python3 tools/research.py validate
+      - name: Research status
+        run: python3 tools/research.py summary
