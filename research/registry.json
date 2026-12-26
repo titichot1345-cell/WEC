@@ -1,6 +1,119 @@
 {
   "schema_version": 1,
-  "questions": [],
-  "sources": [],
-  "claims": []
+  "questions": [
+    {
+      "id": "track-scale",
+      "question": "Does geometry match published horizontal track lengths?",
+      "status": "complete"
+    },
+    {
+      "id": "solver",
+      "question": "What engineering model supports a lightweight browser solver?",
+      "status": "complete"
+    },
+    {
+      "id": "calibration",
+      "question": "Can vehicle performance be calibrated with licensed telemetry?",
+      "status": "open"
+    }
+  ],
+  "sources": [
+    {
+      "id": "imsa",
+      "title": "Laguna Seca circuit reference",
+      "url": "https://www.imsa.com/events/2026-weathertech-raceway-laguna-seca?tab=circuit",
+      "type": "primary",
+      "rights": "Cite factual published length; no illustration copied",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "spa",
+      "title": "Spa circuit sequence and length",
+      "url": "https://www.spa-francorchamps.be/fr/news/96_les-virages-du-circuit-de-spa-francorchamps",
+      "type": "primary",
+      "rights": "Cite factual published length; no illustration copied",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "laguna-gis",
+      "title": "OpenTrackData Laguna geometry",
+      "url": "https://github.com/chendo/opentrackdata/blob/main/data/tracks/laguna-seca.geojson",
+      "type": "dataset",
+      "rights": "ODbL 1.0; preserve attribution and adapted database",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "spa-gis",
+      "title": "OpenTrackData Spa geometry",
+      "url": "https://github.com/chendo/opentrackdata/blob/main/data/tracks/spa.geojson",
+      "type": "dataset",
+      "rights": "ODbL 1.0; preserve attribution and adapted database",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "nasa",
+      "title": "Drag coefficient and reference area",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-coefficient/",
+      "type": "documentation",
+      "rights": "Reference equations and factual information only",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "commonroad",
+      "title": "Dynamic bicycle model",
+      "url": "https://optimal-control-ad-personal-repos-bb7de67c51e7f51ec3bda98b62f32.pages.gitlab.lrz.de/explanations/vehicle_dynamics/db/",
+      "type": "documentation",
+      "rights": "Reference equations, no copied code",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    }
+  ],
+  "claims": [
+    {
+      "id": "length",
+      "question_id": "track-scale",
+      "statement": "Processed horizontal loop lengths: Laguna Seca 3595.2 m vs published 3602 m; Spa 6997.6 m vs published 7004 m.",
+      "status": "supported",
+      "source_ids": [
+        "imsa",
+        "spa",
+        "laguna-gis",
+        "spa-gis"
+      ],
+      "evidence": "Deterministic GIS projection and length calculation, verified in tests/test_track_data.py.",
+      "limitations": "Published references not independently surveyed; width, DEM, start line and barrier positions approximate.",
+      "unit": "m",
+      "measurement_status": "estimated vs published reference",
+      "confidence": "medium"
+    },
+    {
+      "id": "model",
+      "question_id": "solver",
+      "statement": "Dynamic bicycle axle force and aerodynamic drag relationships provide a feasible planar model.",
+      "status": "supported",
+      "source_ids": [
+        "commonroad",
+        "nasa"
+      ],
+      "evidence": "Equations implemented independently in src/core/simulation.js; finite-state and AI lap regressions.",
+      "limitations": "Synthetic parameters, no 6DOF or measured validation.",
+      "measurement_status": "estimated",
+      "confidence": "medium"
+    },
+    {
+      "id": "calibrate",
+      "question_id": "calibration",
+      "statement": "Fitting measured torque and tire curves will require licensed vehicle telemetry.",
+      "status": "hypothesis",
+      "source_ids": [],
+      "limitations": "No calibrated dataset acquired.",
+      "measurement_status": "unknown",
+      "confidence": "unknown"
+    }
+  ]
 }

@@ -1,29 +1,21 @@
-# Security baseline
+# Security and dependency status — 2026-12-27
+Runtime: Three.js 0.188.0; Vite 8.4.6, Vitest 5.1.2, Playwright 1.66.1 and
+yaml 2.9.1 are dev tooling. Exact versions and transitive registry integrity
+are in package-lock.json. Install with npm ci --ignore-scripts; no user data
+sent to external APIs by the game. CI has contents:read; checkout credentials
+not persisted. Dependabot checks npm and GitHub Actions weekly.
 
-Status: the initial repository contained only README.md. There is no application stack,
-lockfile, or runtime dependency graph to audit. The scaffold uses Python's standard library.
-The CI workflow uses the official checkout action pinned to the verified upstream release
-commit, read-only contents permission, and no persisted checkout credentials. Dependabot
-configuration covers GitHub Actions updates; alert settings and hosted run outcomes must
-be checked separately.
+Run npm run test:security (limited credential/config checks and npm audit).
+The guard scans tracked and nonignored text; it is not a complete secret scan,
+history scan, penetration test or license audit. Third-party skill scripts
+are quarantined and not executed. Web browser software fallback used for tests
+is not an application dependency and is not shipped.
+Python research tools are preinstalled; pip check passed, pip-audit unavailable.
+Scrapling and SpannerCG not deployed; Agent Browser replaced by Playwright.
+No Google Cloud resources created. Online multiplayer absent; no network
+security or production server readiness claims. No GitHub account settings
+or branch-protection changes assumed.
+Report sensitive issues privately to the owner, never in public issues.
 
-## Checks
-
-`python3 tools/check_baseline.py` rejects common credential files, a limited set of
-recognizable credential patterns, symlinks, unpinned workflow actions and new common
-dependency manifests until a proper stack audit is added. It is an early guardrail, not
-a secret scanner, full software-composition analysis or security guarantee. It scans
-tracked files plus non-ignored untracked regular files; git history and binaries are not audited.
-
-Before adding dependencies: choose an approved registry, record exact versions, commit
-lockfiles, audit transitive dependencies against current advisories, check licenses,
-and add the appropriate audit and build/test commands to CI. Review dependency
-install scripts, third-party actions and permissions; verify their provenance.
-Do not suppress findings merely to pass CI.
-
-## Vulnerability reporting
-
-Do not open public issues containing credentials or exploit details; privately contact
-the repository owner. Never commit credentials; revoke exposed credentials immediately.
-Inspect GitHub repository settings for secret scanning, push protection, dependency
-alerts and branch protection. These settings have not been changed by this scaffold.
+Local npm audit reported 0 vulnerabilities and the baseline scanner passed.
+This result covers npm's known advisories at the time, not future risks.

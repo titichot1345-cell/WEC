@@ -1,34 +1,35 @@
-name: WEC baseline CI
-
+name: WEC game CI
 on:
   push:
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 concurrency:
   group: wec-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 jobs:
-  baseline:
-    name: Baseline tests and evidence validation
+  verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
-      - name: Checkout (pinned upstream release)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check runtime
-        run: python3 --version
-      - name: Baseline guardrails
-        run: python3 tools/check_baseline.py
-      - name: Unit tests
-        run: python3 -m unittest discover -s tests -v
-      - name: Validate research registry
-        run: python3 tools/research.py validate
-      - name: Research status
-        run: python3 tools/research.py summary
+      - name: Runtime versions
+        run: node --version && npm --version && python3 --version
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Build and offline tests
+        run: |
+          npm run build
+          npm test
+          python3 -m unittest discover -s tests -v
+          python3 scripts/generate_tracks.py --check
+          npm run test:skills
+          python3 tools/research.py validate
+          npm run test:security
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: npm run test:browser

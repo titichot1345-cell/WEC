@@ -1,24 +1,12 @@
-# Research workflow
-
-This is an empty evidence registry and validation system. Research scope and questions
-remain pending the MASTER PROMPT. No findings have been fabricated.
-
-1. Add a specific question to `registry.json` with an ID, question and status
-   (open, in_progress, complete).
-2. Record each reviewed source with unique ID, title, public HTTPS URL,
-   source type (primary, secondary, dataset, documentation), publication date if known,
-   access date and rights/limitations. Prefer authoritative primary sources. Verify dates
-   and versions, and record uncertainty.
-3. Connect claims to question IDs and evidence source IDs. Use statuses
-   hypothesis, supported, disputed. Supported claims require explicit evidence
-   and at least one source; completed questions require a supported claim.
-4. Summarize findings and conflicting evidence; preserve open uncertainties.
-   Paraphrase and quote only within permission limits. Public Git is not a private data store.
-5. Run `python3 tools/research.py validate` and `python3 tools/research.py summary`.
-   Structural validity does not establish that a source is reliable or a claim is true.
-
-A source may use fields: id, title, url, type, accessed_on (YYYY-MM-DD),
-published_on (YYYY-MM-DD or null), rights. A claim uses id, question_id,
-statement, status, source_ids, evidence, limitations.
-Never store private materials, secrets, copyrighted music or assets fetched without
-authorization. Store approved references rather than copying third-party content.
+# Research methodology
+See registry.json for sourced claims and limitations; docs/TRACK-DATA.md
+for detailed GIS license/accuracy; docs/PHYSICS.md for solver literature.
+Offline tools available: Python 3.12, NumPy 2.3.5, SciPy 1.17.0, pandas 2.2.3,
+scikit-learn 1.8.0, Joblib 1.5.3, PyArrow 25.0.1, Matplotlib 3.10.8.
+No calibration dataset has been acquired, so regression fitting is not
+represented as performed. pip check passed; no Python vulnerability audit.
+Awesome Public Datasets is a discovery index, not a data license. Prefer
+official APIs and openly licensed sources. Scrapling not needed for imported
+GIS documents. Playwright used instead of Agent Browser. SpannerCG not installed
+because its security/deployment implications require further review; local
+module separation and import inspection suffice here. No paid cloud service.

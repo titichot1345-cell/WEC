@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a1f">
+<title>DIAO Motorsport Simulator</title>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene" aria-label="3D racing view"></canvas>
+  <div id="scene-error" class="scene-error" hidden></div>
+  <header id="menu-header" class="menu-header">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div>DIAO <b>MOTORSPORT</b><small>SIMULATOR</small></div></div>
+    <button id="open-settings" class="icon-button" aria-label="Open settings">⚙ <span>Settings</span></button>
+  </header>
+
+  <main id="menu" class="menu">
+    <div class="menu-panel">
+      <p class="eyebrow"><span></span> RACE ENGINE // 0.1</p>
+      <h1>THE <em>DRIVE.</em></h1>
+      <p class="intro">Endurance spirit. Every metre counts.</p>
+      <div class="section-label">01 <span>GARAGE</span></div>
+      <div id="car-options" class="car-options" role="group" aria-label="Select vehicle"></div>
+      <div id="car-specs" class="car-specs"></div>
+      <div class="section-label">02 <span>RACE WEEKEND</span></div>
+      <label class="field">Circuit
+        <select id="track-select" aria-label="Circuit"></select>
+      </label>
+      <div class="field-info" id="track-info"></div>
+      <div class="setup-grid">
+        <label class="field">Session<select id="mode-select"><option value="race">Race</option><option value="time-trial">Time trial</option><option value="practice">Practice</option></select></label>
+        <label class="field">Laps<select id="lap-select"><option value="1">1 lap</option><option value="2" selected>2 laps</option><option value="3">3 laps</option><option value="5">5 laps</option></select></label>
+        <label class="field">Weather<select id="weather-select"><option value="dry">Dry</option><option value="wet">Wet</option><option value="dynamic">Dynamic</option></select></label>
+        <label class="field">AI level<select id="difficulty-select"><option value="0.65">Rookie</option><option value="0.8" selected>Sport</option><option value="0.95">Pro</option></select></label>
+      </div>
+      <button id="start-race" class="primary">START SESSION <span>↗</span></button>
+      <p class="help-line">WASD / arrows · Q E shift · C camera · P pause</p>
+    </div>
+    <aside class="showcase">
+      <div class="showcase-top"><span class="dot"></span><span>LIVE 3D GARAGE</span></div>
+      <div class="showcase-caption"><span id="preview-class">PROTOTYPE</span><h2 id="preview-name">DIAO</h2><div id="preview-track"></div><div class="mini-map-wrap"><canvas id="menu-map" width="238" height="125" aria-label="Circuit map"></canvas></div></div>
+      <p class="attribution" id="menu-attribution"></p>
+    </aside>
+  </main>
+
+  <section id="hud" class="hud" hidden aria-label="Race dashboard">
+    <div class="hud-top">
+      <div class="race-status">
+        <div class="hud-box"><span>POSITION</span><strong id="hud-position">1/6</strong></div>
+        <div class="hud-box"><span>LAP</span><strong id="hud-lap">1/2</strong></div>
+        <div class="hud-box time-box"><span>ELAPSED</span><strong id="hud-time">00:00.000</strong></div>
+        <div class="hud-weather"><span class="dot"></span><span id="hud-weather">DRY</span></div>
+      </div>
+      <div class="hud-buttons"><button id="camera-button" class="icon-button" aria-label="Change camera">CAM</button><button id="pause-button" class="icon-button" aria-label="Pause session">Ⅱ</button></div>
+    </div>
+    <div class="leaderboard" id="leaderboard"><h3>CLASSIFICATION</h3><div id="leaderboard-rows"></div></div>
+    <div class="race-message" id="race-message" role="status"></div>
+    <div class="hud-bottom">
+      <div class="map-box"><div class="map-label" id="hud-track"></div><canvas id="race-map" width="260" height="152" aria-label="Race minimap"></canvas><div id="hud-best">BEST —</div></div>
+      <div class="instrument">
+        <div class="rpm-track"><div id="rpm-fill"></div></div>
+        <div class="instrument-row"><div class="speed"><strong id="hud-speed">0</strong><span>KM/H</span></div><div class="gear"><span>GEAR</span><strong id="hud-gear">1</strong></div><div class="telemetry-mini"><span>RPM <b id="hud-rpm">900</b></span><span>FUEL <b id="hud-fuel">—</b></span><span>TYRE <b id="hud-tire">—</b></span></div></div>
+        <div class="input-bars"><div><small>THR</small><i><b id="throttle-fill"></b></i></div><div><small>BRK</small><i><b id="brake-fill"></b></i></div></div>
+      </div>
+      <div class="hud-side"><span id="hud-fps">— FPS</span><span id="hud-shift-mode">AUTO</span><button id="reset-button" class="small-button">RESET CAR</button></div>
+    </div>
+    <div id="touch-controls" class="touch-controls">
+      <div class="touch-left"><button data-hold="left" aria-label="Turn left">◀</button><button data-hold="right" aria-label="Turn right">▶</button></div>
+      <div class="touch-center"><button data-shift="-1" aria-label="Shift down">−</button><button data-shift="1" aria-label="Shift up">+</button></div>
+      <div class="touch-right"><button data-hold="brake" class="brake" aria-label="Brake">BRAKE</button><button data-hold="throttle" class="throttle" aria-label="Accelerate">GAS</button></div>
+    </div>
+    <p id="race-attribution" class="attribution hud-attribution"></p>
+  </section>
+
+  <div id="pause-overlay" class="overlay" hidden>
+    <section class="dialog"><p class="eyebrow">SESSION CONTROL</p><h2>PAUSED</h2>
+      <button id="resume-button" class="primary">RESUME <span>↗</span></button>
+      <button id="restart-button" class="secondary">Restart session</button>
+      <button id="pause-settings" class="secondary">Settings</button>
+      <button id="quit-button" class="secondary">Back to garage</button>
+    </section>
+  </div>
+  <div id="settings-overlay" class="overlay" hidden>
+    <section class="dialog settings-dialog"><div class="dialog-head"><div><p class="eyebrow">PREFERENCES</p><h2>SETTINGS</h2></div><button id="close-settings" class="icon-button" aria-label="Close settings">×</button></div>
+      <label class="field">Transmission<select id="transmission-select"><option value="auto">Automatic</option><option value="manual">Manual</option></select></label>
+      <label class="field">Graphics<select id="quality-select"><option value="auto">Adaptive</option><option value="low">Low</option><option value="high">High</option></select></label>
+      <label class="field">Camera<select id="camera-select"><option value="chase">Chase</option><option value="hood">Hood</option><option value="cockpit">Cockpit</option><option value="tv">TV</option></select></label>
+      <label class="field">Engine volume <output id="volume-output">65%</output><input id="volume-slider" type="range" min="0" max="100" value="65"></label>
+      <label class="check-field"><input id="touch-toggle" type="checkbox"> Always show touch controls</label>
+      <p class="field-info">Keyboard, touch and standard gamepad supported. Q/E manual shift. C changes camera. R resets car. FFB not available.</p>
+      <button id="save-settings" class="primary">APPLY <span>✓</span></button>
+    </section>
+  </div>
+  <div id="results-overlay" class="overlay" hidden>
+    <section class="dialog results-dialog"><p class="eyebrow">CHEQUERED FLAG</p><h2>RESULTS</h2><div id="results-summary"></div><div id="results-rows"></div><button id="results-restart" class="primary">RACE AGAIN <span>↗</span></button><button id="export-telemetry" class="secondary">Export telemetry CSV</button><button id="results-quit" class="secondary">Back to garage</button></section>
+  </div>
+  <div id="notice" class="notice" role="alert" hidden></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "name": "diao-motorsport-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "test:integration": "vitest run tests/simulation.test.js",
+    "test:physics": "vitest run tests/simulation.test.js",
+    "test:track": "python3 -m unittest discover -s tests -p test_track_data.py -v",
+    "test:browser": "playwright test",
+    "test:skills": "node scripts/check-skills.mjs",
+    "test:performance": "playwright test --grep performance",
+    "test:security": "python3 tools/check_baseline.py && npm audit --audit-level=high",
+    "test:all": "npm run test:unit && python3 -m unittest discover -s tests -v && npm run test:skills && python3 tools/research.py validate && npm run test:browser",
+    "release:check": "npm run build && npm run test:all && npm run test:security"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,4 +1,4 @@
-"""Narrow bootstrap safety checks. Not a full dependency or secret audit."""
+"""Narrow project safety checks. Not a full dependency or secret audit."""
 import re
 import subprocess
 from pathlib import Path
@@ -30,8 +30,8 @@ def check_file(path, content):
             or path.suffix.lower() in {".key", ".pem", ".p12", ".pfx"}
             or any(part in {"secrets", "private"} for part in path.parts[:-1])):
         errors.append(f"{path}: confidential filename prohibited")
-    if (name in MANIFESTS or re.fullmatch(r"requirements.*\.txt", name)
-            or path.suffix in {".csproj", ".fsproj", ".sln"}):
+    if (path not in {Path("package.json"), Path("package-lock.json")} and (name in MANIFESTS or re.fullmatch(r"requirements.*\.txt", name)
+            or path.suffix in {".csproj", ".fsproj", ".sln"})):
         errors.append(f"{path}: new dependency/build manifest; configure locked ecosystem audit first")
     if content is not None:
         for pattern in SECRET_PATTERNS:

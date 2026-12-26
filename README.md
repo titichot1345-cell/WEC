@@ -1,33 +1,38 @@
-# WEC
+# DIAO Motorsport Simulator — WEC
 
-Independent project workspace: [titichot1345-cell/WEC](https://github.com/titichot1345-cell/WEC).
-No changes to GT3 Racing or Experimental-GT3 are authorized by this repository setup.
+Original browser racing game, playable build v0.1.0 (2026-12-27).
+Three fictional endurance cars and three courses: Clayridge, Laguna Seca and
+Spa-Francorchamps. Real-track geometry is derived from openly licensed GIS,
+not a laser scan. See [data attribution](data/tracks/ATTRIBUTION.md).
 
-## Status
-
-This is a provisional engineering baseline, not the game implementation.
-The MASTER PROMPT, project-specific attachments, and exact 43-skill manifest are pending receipt.
-No game engine, application framework, assets, or application package dependencies have been selected.
-
-## Start here
-
-- [Project rules](AGENTS.md)
-- [Intake and acceptance checklist](docs/PROJECT-INTAKE.md)
-- [Skill intake](docs/skills/README.md)
-- [Research workflow](research/README.md)
-- [Security and dependency baseline](SECURITY.md)
-
-## Local checks
-
-Python 3.10+ and Git are sufficient for the current scaffold. No pip or npm install is needed.
-
+## Play
+Open the standalone release HTML in a modern WebGL2 browser, or run:
 ```sh
-python3 -m unittest discover -s tests -v
-python3 tools/check_baseline.py
-python3 tools/research.py validate
-python3 tools/research.py summary
+npm ci --ignore-scripts
+npm run dev
 ```
+Production: `npm run build && npm run preview`. Open the printed local URL.
+Use W/up for throttle, S/down for brake, A/D or arrows for steering, Q/E for
+manual shift, C for camera, R for recovery, Esc for pause. Touch controls and
+standard gamepad mapping are available. Choose class, circuit, race mode,
+weather and laps in the garage. Start audio by interacting with the game.
 
-GitHub Actions runs the same checks on pushes and pull requests. Dependabot is configured
-for Actions updates. Add a locked dependency inventory and ecosystem-specific audit before
-introducing a game/runtime stack. A green baseline check does not prove the future game is secure.
+## Verify
+```sh
+npx playwright install chromium
+npm run release:check
+python3 scripts/generate_tracks.py --check
+```
+Linux browser setup may need `npx playwright install --with-deps chromium`.
+The release check runs build, actual simulation tests, Python tests, skill
+snapshots, research registry, browser tests and npm audit. CI independently
+runs the same checks. See [test results](docs/TESTING.md).
+
+## Engineering
+- [Design, architecture and known limitations](docs/ARCHITECTURE.md)
+- [Physics](docs/PHYSICS.md) · [Track data](docs/TRACK-DATA.md)
+- [Research registry](research/registry.json) · [Skills](docs/skills/README.md)
+- [Security](SECURITY.md) · [Changelog and handoff](docs/HANDOFF.md)
+- [Third-party notices](THIRD-PARTY.md)
+No online server, full 6DOF physics, real vehicle calibration, official race
+regulations, pit lane or laser-scan claims. No source/assets from another game.

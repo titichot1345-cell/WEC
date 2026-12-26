@@ -1,18 +1,18 @@
-# Skill intake
+# Skill inventory and usage
+All 43 requested definitions are project-local source snapshots under
+.agents/skills, with upstream MIT licenses, blob hashes, and reference status
+in manifest.json. 72 direct Markdown references were retrieved; 20 executable
+references from seven skills were quarantined under .tools/skill-review and
+were not run. One filename/name mismatch was normalized and recorded.
+`npm run test:skills` checks 43 unique names, YAML, hashes, direct references
+and license presence. This is not validation of transitive references, hooks,
+dependencies, global IDE registration or executable skill availability.
 
-Expected project-specific skill count: **43**. The exact list and versioned sources
-are not yet supplied. The platform's currently available skills are not necessarily
-the requested set. No requested skill has been verified or installed at this stage.
-
-Use `manifest.json` to record an entry only after its name and origin are known.
-For each entry record:
-- unique name, canonical source URL or path and pinned revision;
-- license, purpose and dependencies;
-- required filesystem/network privileges and install command;
-- review status, install result and version evidence;
-- a safe isolated smoke test and its result.
-
-Review the skill instructions and any executable setup before running. Do not
-blanket-install unknown scripts. Do not broaden account permissions automatically.
-A skill is "installed" only after verifying its actual version and test success.
-Do not commit access tokens or machine-specific private paths.
+Applied workflow: research (source register, metrics and track provenance);
+architecture/domain-modeling (separation of solver, data and renderer);
+TDD, diagnosing-bugs/systematic-debugging (AI instability regression);
+implementation and code review (functional game plus automated checks);
+UI/UX design principles (garage, HUD and touch controls); Ponytail/Karpathy
+principles (small modules, no unused cloud stack); verification-before-completion
+(actual build, tests, failure disclosure). No claim that all skills were
+invoked, or that script-dependent skills are fully functional.

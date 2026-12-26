@@ -19,3 +19,9 @@ build/
 coverage/
 .pytest_cache/
 .DS_Store
+
+# Local browser binaries / temporary test output
+.tools/browser-check/
+playwright-report/
+test-results/
+*.temp.html

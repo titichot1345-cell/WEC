@@ -1,0 +1,11 @@
+# Glossary
+- SI: meters, kilograms, seconds; 1 world unit = 1 meter.
+- Fixed step: deterministic 1/120-second simulation integration interval.
+- Slip angle: difference between wheel pointing direction and tire motion.
+- Combined slip: finite tire grip shared across cornering and braking/acceleration.
+- DEM: digital elevation model, not surveyed road-surface geometry.
+- Centerline: closed ordered points representing track route.
+- ODbL: Open Database License applied to real-circuit data, separate from game code.
+- Measured: directly observed/surveyed; Estimated: derived or assumed; Unknown: unavailable.
+- AI: computer-controlled drivers using common simulation physics.
+- HUD: live heads-up display. DNF: did not finish.

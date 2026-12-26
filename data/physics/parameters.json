@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0",
+  "coordinateSystem": "local Cartesian x,z horizontal meters; y up; heading radians clockwise from +z",
+  "model": "120 Hz dynamic bicycle, low-speed kinematic blending, estimated synthetic axle tire law",
+  "parameters": [
+    {"name":"gravity","value":9.80665,"unit":"m/s^2","status":"conventional","source":"standard gravity convention","confidence":"high"},
+    {"name":"airDensity","value":1.225,"unit":"kg/m^3","status":"estimated","source":"standard sea-level atmosphere approximation; not venue-specific","confidence":"medium"},
+    {"name":"physicsFrequency","value":120,"unit":"Hz","status":"design","source":"fixed-step simulation architecture","confidence":"high"},
+    {"name":"roadRollingCoefficient","value":0.014,"unit":"dimensionless","status":"estimated","source":"synthetic tuning","confidence":"low"},
+    {"name":"grassRollingCoefficient","value":0.075,"unit":"dimensionless","status":"estimated","source":"synthetic tuning","confidence":"low"},
+    {"name":"grassGripMultiplier","value":0.43,"unit":"dimensionless","status":"estimated","source":"synthetic tuning","confidence":"low"},
+    {"name":"fullWetGripReduction","value":0.37,"unit":"dimensionless","status":"estimated","source":"synthetic tuning; no measured tire data","confidence":"low"},
+    {"name":"referenceTireTemperature","value":86,"unit":"degC","status":"estimated","source":"synthetic tuning; not tire manufacturer specification","confidence":"low"},
+    {"name":"barrierRunoff","value":4,"unit":"m beyond asphalt edge","status":"estimated","source":"procedural collision corridor; not surveyed barrier position","confidence":"low"}
+  ],
+  "vehicles": {
+    "source":"../vehicles/catalog.json",
+    "status":"estimated fictional vehicles; no homologation or manufacturer specs claimed",
+    "units":{
+      "mass":"kg","power":"kW","torque":"N m","length":"m","width":"m","height":"m",
+      "wheelbase":"m","cgHeight":"m","frontWeight":"fraction","yawInertia":"kg m^2",
+      "gears":"ratio","finalDrive":"ratio","wheelRadius":"m","idleRPM":"rpm","redlineRPM":"rpm",
+      "shiftRPM":"rpm","dragArea":"m^2 (CdA)","liftArea":"m^2 (ClA downforce)",
+      "aeroBalance":"front fraction","grip":"dimensionless","cornerStiffness":"N/rad per axle",
+      "brakeForce":"N","brakeBias":"front fraction","driveLoss":"fraction","fuelCapacity":"L"
+    }
+  },
+  "unmeasured":["wheel-level load and slip","tire construction","tire pressure","camber and toe","ground effect map","true fuel map","actual hybrid system capacity","measured suspension geometry","real barrier positions"]
+}

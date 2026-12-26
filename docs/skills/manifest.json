@@ -1,5 +1,915 @@
 {
   "expected_count": 43,
-  "status": "awaiting_exact_manifest",
-  "skills": []
+  "status": "source_snapshots_review_required",
+  "skills": [
+    {
+      "name": "ask-matt",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/ask-matt/SKILL.md",
+      "blob_sha": "91909d289505502c7a1ab9d0738be651a9897f54",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "PHASE-BOUNDARIES.md",
+          "sha": "fb58ef9febcfd558cdb4517e370f19034869ba26",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "code-review",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/code-review/SKILL.md",
+      "blob_sha": "fff8fcd6ef95b61c3d7deaa2b6d65b5be1a71ef5",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "codebase-design",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/codebase-design/SKILL.md",
+      "blob_sha": "3f63c8146dd2604b419c929e9876b90c30d410e9",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "DEEPENING.md",
+          "sha": "cd94075cfd754d147555c5d747a16431ed4c7dd8",
+          "status": "copied"
+        },
+        {
+          "path": "DESIGN-IT-TWICE.md",
+          "sha": "aebdc9f8c05b40d7832de38e2fd8380e1e5507ac",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "diagnosing-bugs",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/diagnosing-bugs/SKILL.md",
+      "blob_sha": "d039541ddd1c46e6ddbd662fe99d49b686fc5e12",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "scripts/hitl-loop.template.sh",
+          "sha": "243198464a8401a7ba1d63b3708fa43c3d067665",
+          "status": "quarantined_not_executed"
+        }
+      ]
+    },
+    {
+      "name": "domain-modeling",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/domain-modeling/SKILL.md",
+      "blob_sha": "bf06c98006c3f43b739b7ae0a16f7a427e789392",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "GLOSSARY-FORMAT.md",
+          "sha": "09f5f79d9f625304e51ee93a1940167a582360c1",
+          "status": "copied"
+        },
+        {
+          "path": "ADR-FORMAT.md",
+          "sha": "274ca5e7f62aea2d3f08be4b10f2e7ebbd2295d6",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "grill-with-docs",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/grill-with-docs/SKILL.md",
+      "blob_sha": "62b9efb6f991d1b229adee7506962f13ced0c499",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "implement",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/implement/SKILL.md",
+      "blob_sha": "b67dbe22d62b6cf90d74315d176c4d42db2cc099",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "implement-spec",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/implement-spec/SKILL.md",
+      "blob_sha": "df8aaa393c2e704f10fddff348fb4699d3d31887",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "improve-codebase-architecture",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "blob_sha": "a639f12dd5978f3323f81161df96e80c209dc0fd",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "HTML-REPORT.md",
+          "sha": "882a20d568e07e01c09f487a7fc58708f1b7fa60",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "pr",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/pr/SKILL.md",
+      "blob_sha": "84dd4fb2f068e9f6282690235d20dd505b418119",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "prototype",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/prototype/SKILL.md",
+      "blob_sha": "ef68f24204c3062ddf76c6450f7fa0713854f77d",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "LOGIC.md",
+          "sha": "32be86a0a5d9928db84b3988e55f9debe476ab40",
+          "status": "copied"
+        },
+        {
+          "path": "UI.md",
+          "sha": "3977951663490882c2632b40695d9f59a2fe2408",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "research",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/research/SKILL.md",
+      "blob_sha": "ffc9eb89849cc4cf74962ce93d786ffd17c6a5dc",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "retro",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/retro/SKILL.md",
+      "blob_sha": "9b22ff709f52cb435371bf75dfafca6fd4d1220d",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "setup-matt-pocock-skills",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
+      "blob_sha": "13895e3e466d750c350a666ed24097c7ffd74bdd",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "issue-tracker-github.md",
+          "sha": "46a25ac868f7d8e645022ac473ddb66cd82ddb77",
+          "status": "copied"
+        },
+        {
+          "path": "issue-tracker-gitlab.md",
+          "sha": "123519a61fd9ad278f899e8837aeb34618364ec1",
+          "status": "copied"
+        },
+        {
+          "path": "issue-tracker-local.md",
+          "sha": "8b26afbb7579a0cb7c63a84b21747b55e240a09b",
+          "status": "copied"
+        },
+        {
+          "path": "triage-labels.md",
+          "sha": "5276464244857a3cc29890ff4a978a197b21f3fc",
+          "status": "copied"
+        },
+        {
+          "path": "domain.md",
+          "sha": "4032de016c1e91119d33d477633e2b8f265f4195",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "tdd",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/tdd/SKILL.md",
+      "blob_sha": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "tests.md",
+          "sha": "7ab86479f925a1f9e8ba680af33cb3b12e015381",
+          "status": "copied"
+        },
+        {
+          "path": "mocking.md",
+          "sha": "71cbfee674d93244ce81d1830b930ca9a69200bd",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "to-spec",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/to-spec/SKILL.md",
+      "blob_sha": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "to-tickets",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/to-tickets/SKILL.md",
+      "blob_sha": "a31c1a46a74faf3c423578f8d5edd529f6be36d6",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "triage",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/triage/SKILL.md",
+      "blob_sha": "3fd5617e906cf9b71a6b17424791adb905fc248b",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "AGENT-BRIEF.md",
+          "sha": "1462fcd9e8cc21921158c296149dc05d9be39d20",
+          "status": "copied"
+        },
+        {
+          "path": "OUT-OF-SCOPE.md",
+          "sha": "c9fba2f77ee0619975ec8488c0d4861a0c7e3151",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "wayfinder",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/wayfinder/SKILL.md",
+      "blob_sha": "86c3ccac5f012d064e195a169c8d4995c8d8adaf",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "wizard",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/engineering/wizard/SKILL.md",
+      "blob_sha": "c4294ad8298b9b95fc727496b1b802b1f7363fba",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "template.sh",
+          "sha": "e24d766d52376d3693a4978a4182a3af305f4e8e",
+          "status": "quarantined_not_executed"
+        }
+      ]
+    },
+    {
+      "name": "grill-me",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/productivity/grill-me/SKILL.md",
+      "blob_sha": "3947ff9c4ad980d14fc07fccbf659d47c114e81d",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "grilling",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/productivity/grilling/SKILL.md",
+      "blob_sha": "bfbc297f16d840487f8682b91d40cd8004b1f8ce",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "handoff",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/productivity/handoff/SKILL.md",
+      "blob_sha": "d71825f2bcfb10e2f60ef00866952c9d28213584",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "teach",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/productivity/teach/SKILL.md",
+      "blob_sha": "f99a4833485b8d9137aa0c85123e65b4aa1c583a",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "MISSION-FORMAT.md",
+          "sha": "45250bb1bad70988bf381625931df64645e10246",
+          "status": "copied"
+        },
+        {
+          "path": "RESOURCES-FORMAT.md",
+          "sha": "18b588c8b6f96a50ae2352f264928c643d2782e4",
+          "status": "copied"
+        },
+        {
+          "path": "LEARNING-RECORD-FORMAT.md",
+          "sha": "885e6666a97caface88cba2a77769b7af19fad29",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "to-questionnaire",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/productivity/to-questionnaire/SKILL.md",
+      "blob_sha": "dadd0c00d6a350acaa15bb9ca1b96b20ead684ca",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "wait-what",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/productivity/wait-what/SKILL.md",
+      "blob_sha": "9b15cd1a7dda0854ca093e29e3e0de57e241b2ac",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "writing-for-agents",
+      "repository": "mattpocock/skills",
+      "source_path": "skills/productivity/writing-for-agents/SKILL.md",
+      "blob_sha": "a37608daf6e835e767deecfb498facecaaba82ba",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "SKILL-MECHANICS.md",
+          "sha": "9cdbdb22aadc438755392216e75ad9a14cc9832e",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "ponytail",
+      "repository": "DietrichGebert/ponytail",
+      "source_path": "skills/ponytail/SKILL.md",
+      "blob_sha": "d64edd32265ba21cbf5270158f04e97d96925f27",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "ponytail-audit",
+      "repository": "DietrichGebert/ponytail",
+      "source_path": "skills/ponytail-audit/SKILL.md",
+      "blob_sha": "ff9a95480700600fe2664d2d0906a4d750b2da0b",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "ponytail-debt",
+      "repository": "DietrichGebert/ponytail",
+      "source_path": "skills/ponytail-debt/SKILL.md",
+      "blob_sha": "3124f520a65d2a4fa75a2f5db6225c38ebdb8620",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "ponytail-gain",
+      "repository": "DietrichGebert/ponytail",
+      "source_path": "skills/ponytail-gain/SKILL.md",
+      "blob_sha": "1edff0e461fad6b671733ea6796aea9e417e266b",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "ponytail-help",
+      "repository": "DietrichGebert/ponytail",
+      "source_path": "skills/ponytail-help/SKILL.md",
+      "blob_sha": "33042ac3a2c2c8779b33b9d4a9a96ca97e39e078",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "ponytail-review",
+      "repository": "DietrichGebert/ponytail",
+      "source_path": "skills/ponytail-review/SKILL.md",
+      "blob_sha": "5e48062dbf559a65a71d1fdcb98b58fac5d3e35d",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "ponytail-task-to-pr",
+      "repository": "DietrichGebert/ponytail",
+      "source_path": "skills/ponytail-task-to-pr/SKILL.md",
+      "blob_sha": "624df1d3a1343090d5ad3c24a4502776ddbaafa2",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "source_path": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "blob_sha": "bf4593306c4fa9487cadeef295240305b5b1f7b1",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "references/quick-reference.md",
+          "sha": "c9e56cc0c60c311360c58f22256ba18c92e280dd",
+          "status": "copied"
+        },
+        {
+          "path": "references/pro-rules.md",
+          "sha": "8e4295f0f0dc514516b2ad6943e343877d394bb2",
+          "status": "copied"
+        },
+        {
+          "path": "scripts/search.py",
+          "sha": "5906c35ae4a7113d9b13ccaaa4ccb6672dd03590",
+          "status": "quarantined_not_executed"
+        }
+      ]
+    },
+    {
+      "name": "ui-styling",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "source_path": "cli/assets/skills/ui-styling/SKILL.md",
+      "blob_sha": "814830e02f3f62f3563c4d1d7ec6ab29b8f11efa",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "references/shadcn-components.md",
+          "sha": "b6c60b371f808116ea9e95a1199c86f56e5be5c2",
+          "status": "copied"
+        },
+        {
+          "path": "references/shadcn-theming.md",
+          "sha": "989c5d363b6715d457b1d50359652284a7833cd5",
+          "status": "copied"
+        },
+        {
+          "path": "references/shadcn-accessibility.md",
+          "sha": "d1cef4d9390e61c2887c0f80690bfb20e18c6be1",
+          "status": "copied"
+        },
+        {
+          "path": "references/tailwind-utilities.md",
+          "sha": "7b7b12363f2dbe40961cd7a11446419046a921af",
+          "status": "copied"
+        },
+        {
+          "path": "references/tailwind-responsive.md",
+          "sha": "f252e1857bb2f5f5a884711fcf983ea945ce45e7",
+          "status": "copied"
+        },
+        {
+          "path": "references/tailwind-customization.md",
+          "sha": "ee516f38852ab97c2c03d740663ccf8dab4e6e5c",
+          "status": "copied"
+        },
+        {
+          "path": "references/canvas-design-system.md",
+          "sha": "6f99bee54c461c435aea10135435e2defd085585",
+          "status": "copied"
+        },
+        {
+          "path": "scripts/shadcn_add.py",
+          "sha": "d7eca28eb75e68f4064f041f81a653bd1dca5851",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/tailwind_config_gen.py",
+          "sha": "35ff1631665a890b0d9eda20f6f18597f760e37e",
+          "status": "quarantined_not_executed"
+        }
+      ]
+    },
+    {
+      "name": "design",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "source_path": "cli/assets/skills/design/SKILL.md",
+      "blob_sha": "64dfff8e62bf0f1104a401e2e6843ecc525a17f4",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "references/logo-design.md",
+          "sha": "b92e717a1778425a58d6d37bbd0518852bfd4ff8",
+          "status": "copied"
+        },
+        {
+          "path": "references/cip-design.md",
+          "sha": "877ae712a89bf46880c57938499053997449c0f7",
+          "status": "copied"
+        },
+        {
+          "path": "references/slides.md",
+          "sha": "748577ddb3183189d0e22faba0ada84ba651b8ce",
+          "status": "copied"
+        },
+        {
+          "path": "references/banner-sizes-and-styles.md",
+          "sha": "f72727be2e44ea042195730a7ae04f1371418817",
+          "status": "copied"
+        },
+        {
+          "path": "references/social-photos-design.md",
+          "sha": "1dc1fdc533c16b1ef2adb13e167977e685b7d1a4",
+          "status": "copied"
+        },
+        {
+          "path": "references/icon-design.md",
+          "sha": "961cdacc20391d0ed43f29b0a34312596dbae4ad",
+          "status": "copied"
+        },
+        {
+          "path": "scripts/logo/search.py",
+          "sha": "e8437537b449cc96b3528703f2c025b7fa6e1d64",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/logo/generate.py",
+          "sha": "0b55468726344de68090e8e3af1cd09005adec2f",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/cip/search.py",
+          "sha": "3af54c14d82de109b43d001944bf81d69bb683ae",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/cip/generate.py",
+          "sha": "e55fdf95bc445bf96b1692f4eddb52c7718064e1",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/cip/render-html.py",
+          "sha": "bdb026629485a2b7dda2e6fa3e00ef072af2a06c",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "references/slides-create.md",
+          "sha": "55b79a1349fb4c8b4e8f3a87dcfade9b08955290",
+          "status": "copied"
+        },
+        {
+          "path": "references/slides-layout-patterns.md",
+          "sha": "0949ab0fa240b5ffb5ff823be521a647977c2614",
+          "status": "copied"
+        },
+        {
+          "path": "references/slides-html-template.md",
+          "sha": "8b5a178f6c28c3bacc4f411c587c1495a48c778c",
+          "status": "copied"
+        },
+        {
+          "path": "references/slides-copywriting-formulas.md",
+          "sha": "87352fc24996bbc268835d03e95a98a0ec9edcab",
+          "status": "copied"
+        },
+        {
+          "path": "references/slides-strategies.md",
+          "sha": "eae5b131f596490f4bdef4aedaa80b4194eef95c",
+          "status": "copied"
+        },
+        {
+          "path": "scripts/icon/generate.py",
+          "sha": "292422769e4d83f02be3f4747268c74b2e1b59da",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "references/design-routing.md",
+          "sha": "4d745bd267994d1500aa9ffe12577cf3350cc94b",
+          "status": "copied"
+        },
+        {
+          "path": "references/logo-style-guide.md",
+          "sha": "1db8aa1c278709b1f0b4855eed104d9574f50e90",
+          "status": "copied"
+        },
+        {
+          "path": "references/logo-color-psychology.md",
+          "sha": "6ce29fb7b8148fd1a1db4d9e922823a40740ee56",
+          "status": "copied"
+        },
+        {
+          "path": "references/logo-prompt-engineering.md",
+          "sha": "c91db39db3ea2fb6db0cd82b5a163ec5c5ec52e2",
+          "status": "copied"
+        },
+        {
+          "path": "references/cip-deliverable-guide.md",
+          "sha": "4c9524e17fdd707b7a60bbee8269082403e8a955",
+          "status": "copied"
+        },
+        {
+          "path": "references/cip-style-guide.md",
+          "sha": "76328be91ce6ac3cde23e220372a61e3614bdab2",
+          "status": "copied"
+        },
+        {
+          "path": "references/cip-prompt-engineering.md",
+          "sha": "57bb178547e90bd5dd7bdfa2b357b681a38067ba",
+          "status": "copied"
+        },
+        {
+          "path": "scripts/logo/core.py",
+          "sha": "30da9be0c96a594a48d55ab4f4e73a5c773e5c9d",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/cip/core.py",
+          "sha": "cca845023f55f35976bfe938d10792711eb10571",
+          "status": "quarantined_not_executed"
+        }
+      ]
+    },
+    {
+      "name": "design-system",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "source_path": "cli/assets/skills/design-system/SKILL.md",
+      "blob_sha": "804e553325fedc49dd7e75c30c6cffeebaa6650b",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "references/token-architecture.md",
+          "sha": "e13ed2bba5a9c6eb78d2e96b9ee888e8c3115dbf",
+          "status": "copied"
+        },
+        {
+          "path": "scripts/generate-tokens.cjs",
+          "sha": "00c0f01d42b99914a28ca7c793d2000c67389a64",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/validate-tokens.cjs",
+          "sha": "94827eda21d75c323d0343f6742f74cb75919ce9",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "references/primitive-tokens.md",
+          "sha": "eb251a278ffa9769af03fb0e32dd0b25e1fb9088",
+          "status": "copied"
+        },
+        {
+          "path": "references/semantic-tokens.md",
+          "sha": "b441010e5a45bfc7bd61fdbb11b49651e44f3792",
+          "status": "copied"
+        },
+        {
+          "path": "references/component-tokens.md",
+          "sha": "912ab9da54b19c9ce631bacec8d17e96245f9dea",
+          "status": "copied"
+        },
+        {
+          "path": "references/component-specs.md",
+          "sha": "cc7821b33a86faa8200b9defb1c522401aa21cf9",
+          "status": "copied"
+        },
+        {
+          "path": "references/states-and-variants.md",
+          "sha": "10bfcd0557578da2697a5f5c21c84ffac2119c61",
+          "status": "copied"
+        },
+        {
+          "path": "references/tailwind-integration.md",
+          "sha": "c632788c9aafa347406b487ac2f18f734094aac8",
+          "status": "copied"
+        },
+        {
+          "path": "scripts/search-slides.py",
+          "sha": "fc9ce74b8f991ab8cc0943ec0b44001bc5b263a4",
+          "status": "quarantined_not_executed"
+        }
+      ]
+    },
+    {
+      "name": "banner-design",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "source_path": "cli/assets/skills/banner-design/SKILL.md",
+      "blob_sha": "79fa5ee1884ce1b9f76627a1bea073d3dd67ee7b",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "references/banner-sizes-and-styles.md",
+          "sha": "f72727be2e44ea042195730a7ae04f1371418817",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "brand",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "source_path": "cli/assets/skills/brand/SKILL.md",
+      "blob_sha": "3eddf309084e6c4493fa19a6b31e755703ba5e86",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "scripts/inject-brand-context.cjs",
+          "sha": "04073071934d7426ef18757a17f47de00bfea2b0",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/validate-asset.cjs",
+          "sha": "c588e5a36c071135f38963873cc438cf86579d1c",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/extract-colors.cjs",
+          "sha": "73aa6d4cb3cb235dfece6c98954dee46d87ae01d",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "scripts/sync-brand-to-tokens.cjs",
+          "sha": "376742167167e074908cd1395639d44b6aae3a53",
+          "status": "quarantined_not_executed"
+        },
+        {
+          "path": "references/update.md",
+          "sha": "23d3978e6a08353f30006a97eb1f45eade688d6b",
+          "status": "copied"
+        },
+        {
+          "path": "references/voice-framework.md",
+          "sha": "cdc26ab51f444723d9b1de0b651e17416b3a2ae8",
+          "status": "copied"
+        },
+        {
+          "path": "references/visual-identity.md",
+          "sha": "93f4ed1ccffd0a666ec60570e7e406600e5e5672",
+          "status": "copied"
+        },
+        {
+          "path": "references/messaging-framework.md",
+          "sha": "983e8431ccd58bcf132ef5990c6ac7f4f187b5f7",
+          "status": "copied"
+        },
+        {
+          "path": "references/consistency-checklist.md",
+          "sha": "918f3ed9239aaa7ba52567a8c888fad1644db267",
+          "status": "copied"
+        },
+        {
+          "path": "references/brand-guideline-template.md",
+          "sha": "63c481efb19a1f4186118ad4a0bee2f596f4e2fe",
+          "status": "copied"
+        },
+        {
+          "path": "references/asset-organization.md",
+          "sha": "5c69677e16b9abeb90f52c03d9ba59d83c4e0574",
+          "status": "copied"
+        },
+        {
+          "path": "references/color-palette-management.md",
+          "sha": "d67592717f34f9350dd67fabd85247c0b93a22ba",
+          "status": "copied"
+        },
+        {
+          "path": "references/typography-specifications.md",
+          "sha": "0cf76c6a09eb18eeb8e355d05f984cdf81f4a092",
+          "status": "copied"
+        },
+        {
+          "path": "references/logo-usage-rules.md",
+          "sha": "64d84cb984621e964d3a612168c4e24154df7e2b",
+          "status": "copied"
+        },
+        {
+          "path": "references/approval-checklist.md",
+          "sha": "23233e392b36030f9154bc24bca57feea96cfb06",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "slides",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "source_path": "cli/assets/skills/slides/SKILL.md",
+      "blob_sha": "52d345d1f4ab5fde70b38fdd0601ad42ef0449f1",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": [
+        {
+          "path": "references/create.md",
+          "sha": "55b79a1349fb4c8b4e8f3a87dcfade9b08955290",
+          "status": "copied"
+        },
+        {
+          "path": "references/layout-patterns.md",
+          "sha": "0949ab0fa240b5ffb5ff823be521a647977c2614",
+          "status": "copied"
+        },
+        {
+          "path": "references/html-template.md",
+          "sha": "8b5a178f6c28c3bacc4f411c587c1495a48c778c",
+          "status": "copied"
+        },
+        {
+          "path": "references/copywriting-formulas.md",
+          "sha": "87352fc24996bbc268835d03e95a98a0ec9edcab",
+          "status": "copied"
+        },
+        {
+          "path": "references/slide-strategies.md",
+          "sha": "eae5b131f596490f4bdef4aedaa80b4194eef95c",
+          "status": "copied"
+        }
+      ]
+    },
+    {
+      "name": "systematic-debugging",
+      "repository": "runesleo/systematic-debugging-skill",
+      "source_path": "SKILL.md",
+      "blob_sha": "14edc6861e9063f5ff0eb83a621f86c40ddf9553",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": true,
+      "direct_references": []
+    },
+    {
+      "name": "verification-before-completion",
+      "repository": "obra/superpowers",
+      "source_path": "skills/verification-before-completion/SKILL.md",
+      "blob_sha": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc",
+      "license": "MIT",
+      "status": "source_snapshot",
+      "normalized_name": false,
+      "direct_references": []
+    }
+  ]
 }
