@@ -35,7 +35,7 @@ runs the same checks. See [test results](docs/TESTING.md).
 - [Design, architecture and known limitations](docs/ARCHITECTURE.md)
 - [Physics](docs/PHYSICS.md) · [Track data](docs/TRACK-DATA.md)
 - [Research registry](research/registry.json) · [Skills](docs/skills/README.md)
-- [Security](SECURITY.md) · [Changelog and handoff](docs/HANDOFF.md)
+- [Security](SECURITY.md) · [Changelog and handoff](docs/HANDOFF.md) · [AI collaboration workflow](docs/AI-COLLABORATION.md)
 - [Third-party notices](THIRD-PARTY.md)
 No online server, full 6DOF physics, real vehicle calibration, official race
 regulations, pit lane or laser-scan claims. No source/assets from another game.
