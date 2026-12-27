@@ -17,7 +17,7 @@
 
   <main id="menu" class="menu">
     <div class="menu-panel">
-      <p class="eyebrow"><span></span> RACE ENGINE // 0.1</p>
+      <p class="eyebrow"><span></span> RACE ENGINE // 0.2</p>
       <h1>THE <em>DRIVE.</em></h1>
       <p class="intro">Endurance spirit. Every metre counts.</p>
       <div class="section-label">01 <span>GARAGE</span></div>
@@ -29,13 +29,13 @@
       </label>
       <div class="field-info" id="track-info"></div>
       <div class="setup-grid">
-        <label class="field">Session<select id="mode-select"><option value="race">Race</option><option value="time-trial">Time trial</option><option value="practice">Practice</option></select></label>
-        <label class="field">Laps<select id="lap-select"><option value="1">1 lap</option><option value="2" selected>2 laps</option><option value="3">3 laps</option><option value="5">5 laps</option></select></label>
+        <label class="field">Session<select id="mode-select"><option value="race">Race</option><option value="sprint">Sprint</option><option value="endurance">Endurance</option><option value="qualifying">Qualifying</option><option value="time-trial">Time trial</option><option value="practice">Practice</option></select></label>
+        <label class="field">Laps<select id="lap-select"><option value="1">1 lap</option><option value="2" selected>2 laps</option><option value="3">3 laps</option><option value="5">5 laps</option><option value="8">8 laps</option><option value="12">12 laps</option></select></label>
         <label class="field">Weather<select id="weather-select"><option value="dry">Dry</option><option value="wet">Wet</option><option value="dynamic">Dynamic</option></select></label>
         <label class="field">AI level<select id="difficulty-select"><option value="0.65">Rookie</option><option value="0.8" selected>Sport</option><option value="0.95">Pro</option></select></label>
       </div>
       <button id="start-race" class="primary">START SESSION <span>↗</span></button>
-      <p class="help-line">WASD / arrows · Q E shift · C camera · P pause</p>
+      <p class="help-line">WASD / arrows · Q E shift · B pit · C camera · P pause</p>
     </div>
     <aside class="showcase">
       <div class="showcase-top"><span class="dot"></span><span>LIVE 3D GARAGE</span></div>
@@ -63,11 +63,11 @@
         <div class="instrument-row"><div class="speed"><strong id="hud-speed">0</strong><span>KM/H</span></div><div class="gear"><span>GEAR</span><strong id="hud-gear">1</strong></div><div class="telemetry-mini"><span>RPM <b id="hud-rpm">900</b></span><span>FUEL <b id="hud-fuel">—</b></span><span>TYRE <b id="hud-tire">—</b></span></div></div>
         <div class="input-bars"><div><small>THR</small><i><b id="throttle-fill"></b></i></div><div><small>BRK</small><i><b id="brake-fill"></b></i></div></div>
       </div>
-      <div class="hud-side"><span id="hud-fps">— FPS</span><span id="hud-shift-mode">AUTO</span><button id="reset-button" class="small-button">RESET CAR</button></div>
+      <div class="hud-side"><span id="hud-fps">— FPS</span><span id="hud-shift-mode">AUTO</span><span id="hud-pit">PIT READY</span><button id="pit-button" class="small-button">PIT</button><button id="reset-button" class="small-button">RESET CAR</button></div>
     </div>
     <div id="touch-controls" class="touch-controls">
       <div class="touch-left"><button data-hold="left" aria-label="Turn left">◀</button><button data-hold="right" aria-label="Turn right">▶</button></div>
-      <div class="touch-center"><button data-shift="-1" aria-label="Shift down">−</button><button data-shift="1" aria-label="Shift up">+</button></div>
+      <div class="touch-center"><button data-shift="-1" aria-label="Shift down">−</button><button id="touch-pit" aria-label="Request pit stop">PIT</button><button data-shift="1" aria-label="Shift up">+</button></div>
       <div class="touch-right"><button data-hold="brake" class="brake" aria-label="Brake">BRAKE</button><button data-hold="throttle" class="throttle" aria-label="Accelerate">GAS</button></div>
     </div>
     <p id="race-attribution" class="attribution hud-attribution"></p>
@@ -88,12 +88,15 @@
       <label class="field">Camera<select id="camera-select"><option value="chase">Chase</option><option value="hood">Hood</option><option value="cockpit">Cockpit</option><option value="tv">TV</option></select></label>
       <label class="field">Engine volume <output id="volume-output">65%</output><input id="volume-slider" type="range" min="0" max="100" value="65"></label>
       <label class="check-field"><input id="touch-toggle" type="checkbox"> Always show touch controls</label>
-      <p class="field-info">Keyboard, touch and standard gamepad supported. Q/E manual shift. C changes camera. R resets car. FFB not available.</p>
+      <p class="field-info">Keyboard, touch and standard gamepad supported. Q/E manual shift. B requests a pit stop. C changes camera. R resets car. FFB not available.</p>
       <button id="save-settings" class="primary">APPLY <span>✓</span></button>
     </section>
   </div>
   <div id="results-overlay" class="overlay" hidden>
-    <section class="dialog results-dialog"><p class="eyebrow">CHEQUERED FLAG</p><h2>RESULTS</h2><div id="results-summary"></div><div id="results-rows"></div><button id="results-restart" class="primary">RACE AGAIN <span>↗</span></button><button id="export-telemetry" class="secondary">Export telemetry CSV</button><button id="results-quit" class="secondary">Back to garage</button></section>
+    <section class="dialog results-dialog"><p class="eyebrow">CHEQUERED FLAG</p><h2>RESULTS</h2><div id="results-summary"></div><div id="results-rows"></div><button id="results-restart" class="primary">RACE AGAIN <span>↗</span></button><button id="results-replay" class="secondary">Watch replay</button><button id="export-telemetry" class="secondary">Export telemetry CSV</button><button id="results-quit" class="secondary">Back to garage</button></section>
+  </div>
+  <div id="replay-overlay" class="overlay" hidden>
+    <section class="dialog"><p class="eyebrow">SESSION REPLAY</p><h2>REPLAY</h2><p id="replay-status" class="field-info">Recorded positions from the last session.</p><button id="replay-close" class="primary">BACK TO RESULTS <span>↗</span></button></section>
   </div>
   <div id="notice" class="notice" role="alert" hidden></div>
 </div>

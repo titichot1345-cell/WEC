@@ -55,6 +55,78 @@
       "published_on": null
     },
     {
+      "id": "lemans",
+      "title": "Le Mans circuit length",
+      "url": "https://www.24h-lemans.com/en/news/everything-you-need-to-know-about-the-24-hours-of-le-mans-54421",
+      "type": "primary",
+      "rights": "Cite factual published length; no illustration copied",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "fuji",
+      "title": "Fuji Speedway circuit length",
+      "url": "https://www.fiawec.com/en/news/how-to-watch-the-6-hours-of-fuji-2026-preview-and-guide/13808",
+      "type": "primary",
+      "rights": "Cite factual published length; no illustration copied",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "portimao",
+      "title": "Algarve circuit FIA Grade 1 length",
+      "url": "https://portal.fpak.pt/pub/doc/2929/389194",
+      "type": "primary",
+      "rights": "Cite factual published length; no illustration copied",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "catalunya",
+      "title": "Barcelona-Catalunya FIA circuit length",
+      "url": "https://www.fia.com/system/files/decision-document/2026_barcelona-catalunya_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf",
+      "type": "primary",
+      "rights": "Cite factual published length; no illustration copied",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "lemans-gis",
+      "title": "OpenTrackData Le Mans geometry",
+      "url": "https://github.com/chendo/opentrackdata/blob/main/data/tracks/le-mans.geojson",
+      "type": "dataset",
+      "rights": "ODbL 1.0; preserve attribution and adapted database",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "fuji-gis",
+      "title": "OpenTrackData Fuji geometry",
+      "url": "https://github.com/chendo/opentrackdata/blob/main/data/tracks/fuji.geojson",
+      "type": "dataset",
+      "rights": "ODbL 1.0; preserve attribution and adapted database",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "portimao-gis",
+      "title": "OpenTrackData Portimao geometry",
+      "url": "https://github.com/chendo/opentrackdata/blob/main/data/tracks/portimao.geojson",
+      "type": "dataset",
+      "rights": "ODbL 1.0; preserve attribution and adapted database",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
+      "id": "catalunya-gis",
+      "title": "OpenTrackData Catalunya geometry",
+      "url": "https://github.com/chendo/opentrackdata/blob/main/data/tracks/catalunya.geojson",
+      "type": "dataset",
+      "rights": "ODbL 1.0; preserve attribution and adapted database",
+      "accessed_on": "2026-12-27",
+      "published_on": null
+    },
+    {
       "id": "nasa",
       "title": "Drag coefficient and reference area",
       "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-coefficient/",
@@ -77,13 +149,21 @@
     {
       "id": "length",
       "question_id": "track-scale",
-      "statement": "Processed horizontal loop lengths: Laguna Seca 3595.2 m vs published 3602 m; Spa 6997.6 m vs published 7004 m.",
+      "statement": "Processed horizontal loop lengths stay within 2% of published references: Laguna Seca 3595.2/3602 m, Spa 6997.6/7004 m, Le Mans 13620.0/13626 m, Fuji 4556.6/4563 m, Portimão 4639.1/4653 m, Barcelona-Catalunya 4673.5/4657 m.",
       "status": "supported",
       "source_ids": [
         "imsa",
         "spa",
         "laguna-gis",
-        "spa-gis"
+        "spa-gis",
+        "lemans",
+        "fuji",
+        "portimao",
+        "catalunya",
+        "lemans-gis",
+        "fuji-gis",
+        "portimao-gis",
+        "catalunya-gis"
       ],
       "evidence": "Deterministic GIS projection and length calculation, verified in tests/test_track_data.py.",
       "limitations": "Published references not independently surveyed; width, DEM, start line and barrier positions approximate.",

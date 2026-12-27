@@ -26,6 +26,30 @@ REAL = {
         "officialSource": "https://www.spa-francorchamps.be/fr/news/96_les-virages-du-circuit-de-spa-francorchamps",
         "start": [5.9647, 50.4446], "description": "Ardennes GP road course · undulating OSM-derived approximation.",
     },
+    "le-mans": {
+        "name": "Le Mans", "country": "France", "direction": "clockwise",
+        "officialLength": 13626, "width": 12,
+        "officialSource": "https://www.24h-lemans.com/en/news/everything-you-need-to-know-about-the-24-hours-of-le-mans-54421",
+        "start": [0.2075969, 47.9509991], "description": "Circuit de la Sarthe · long public-road lap; OSM-derived approximation.",
+    },
+    "fuji": {
+        "name": "Fuji Speedway", "country": "Japan", "direction": "clockwise",
+        "officialLength": 4563, "width": 15,
+        "officialSource": "https://www.fiawec.com/en/news/how-to-watch-the-6-hours-of-fuji-2026-preview-and-guide/13808",
+        "start": [138.9266601, 35.3719053], "description": "Fuji Grand Prix layout · long main straight; OSM-derived approximation.",
+    },
+    "portimao": {
+        "name": "Portimão", "country": "Portugal", "direction": "clockwise",
+        "officialLength": 4653, "width": 14,
+        "officialSource": "https://portal.fpak.pt/pub/doc/2929/389194",
+        "start": [-8.6289943, 37.2270619], "description": "Algarve Grand Prix layout · elevation changes; OSM-derived approximation.",
+    },
+    "catalunya": {
+        "name": "Barcelona-Catalunya", "country": "Spain", "direction": "clockwise",
+        "officialLength": 4657, "width": 12,
+        "officialSource": "https://www.fia.com/system/files/decision-document/2026_barcelona-catalunya_grand_prix_-_competition_notes_-_circuit_map_pit_lane_drawing_and_emergency_exits_map.pdf",
+        "start": [2.2604995, 41.56917], "description": "Barcelona Grand Prix layout · OSM-derived approximation.",
+    },
 }
 
 
@@ -146,7 +170,8 @@ def real_track(source):
         "width": info["width"], "widthStatus": "Estimated",
         "direction": info["direction"], "startStatus": "Estimated front straight timing line",
         "geometryStatus": "Estimated", "elevationStatus": "Estimated DEM",
-        "bankingStatus": "Unknown", "pitLaneStatus": "Unknown",
+        "bankingStatus": "Unknown",
+        "pitLaneStatus": "Estimated synthetic pit corridor beside the start straight; not surveyed.",
         "rawCenterlineLength": round(length(raw), 1),
         "generatedLength": round(actual, 1), "lengthErrorPercent": round(error_pct, 3),
         "points": [[round(x, 3) for x in p] for p in points],
@@ -184,7 +209,7 @@ def training_track():
         "width": 14, "widthStatus": "Design", "direction": "counterclockwise",
         "startStatus": "Design", "geometryStatus": "Fictional",
         "elevationStatus": "Design", "bankingStatus": "Unknown",
-        "pitLaneStatus": "Unknown",
+        "pitLaneStatus": "Original synthetic pit corridor beside the training straight.",
         "points": [[round(x, 3) for x in p] for p in points],
     }
 

@@ -5,12 +5,12 @@ touch-oriented controls. The game is a local single-player simulation.
 
 | Module | Implemented |
 |---|---|
-| src/core | deterministic 120 Hz solver, race timing, standings, AI, collision, weather |
-| src/tracks | closed metric track segments, nearest projection and progress |
+| src/core | deterministic 120 Hz solver, race timing, standings, AI, collision, weather, pit service, replay frames |
+| src/tracks | closed metric track segments, nearest projection, progress and synthetic pit corridor |
 | src/rendering | Three.js WebGL2 track/terrain, instanced decoration, cars, cameras, lighting |
 | src/audio | procedural Web Audio engine, drivetrain/road responses, no samples |
 | src/input | keyboard, touch, mapped gamepad |
-| src/ui, src/main.js | garage, selection, HUD, map, pause, settings, race results, CSV telemetry |
+| src/ui, src/main.js | garage, selection, HUD, map, pause, settings, pit request, race results, replay, CSV telemetry |
 | data | fictional cars and metric tracks, provenance, physics assumptions |
 | research, scripts, tests | reproducible track data, skill inventory, research registry, test and release tooling |
 
@@ -30,6 +30,6 @@ steps are implemented; GPU profiling and true mobile measurements pending.
 accurate measured torque/aero maps, full hybrid/ERS, surveyed road camber/pits,
 official regulations, safety car, flags, penalties beyond recovery, pit/driver
 service, qualifying/championship, advanced tire/fuel strategy, live weather,
-replay playback, dedicated multiplayer, matchmaking, ratings, wheel FFB,
+official pit geometry, dedicated multiplayer, matchmaking, ratings, wheel FFB,
 official licensed car models, full GIS worldwide coverage and validated real
 device frame budgets. Three original car classes are not real homologations.

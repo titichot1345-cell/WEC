@@ -16,6 +16,8 @@ Local coordinates are x/z horizontal metres and y elevation metres. Heading is c
 - Wetness/rubber/temperature influence grip; simplified tire temperature and wear, fuel consumption, brake temperature, damage, and an estimated hybrid charge state. No hybrid power map, deformable tire or measured thermal model.
 - Procedural road corridor and barrier offset; approximate oriented-ellipse car contacts. Grid and timing use unwrapped centerline progress. Recovery costs a time penalty.
 - AI uses pure pursuit, look-ahead curvature-braking estimates, traffic awareness, ability variations and the same solver as the player. Approximate sector timing at thirds of route; provisional rules, not official series regulations.
+- A synthetic pit corridor sits beside the start straight. Requesting a stop moves the car onto that corridor, applies an estimated 80 km/h pit limit, and services fuel, tyre wear and damage after a stationary stop in the pit box. This is not surveyed pit geometry or an official pit-speed rule.
+- Sprint and endurance increase fuel use and tyre wear so a stop can matter. Qualifying ranks by best lap. Replay stores sampled car poses; it is a visual playback, not a second physics solve.
 
 ## Validation and sources
 

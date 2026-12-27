@@ -1,9 +1,10 @@
 # DIAO Motorsport Simulator — WEC
 
-Original browser racing game, playable build v0.1.0 (2026-12-27).
-Three fictional endurance cars and three courses: Clayridge, Laguna Seca and
-Spa-Francorchamps. Real-track geometry is derived from openly licensed GIS,
-not a laser scan. See [data attribution](data/tracks/ATTRIBUTION.md).
+Original browser racing game, playable build v0.2.0 (2026-12-27).
+Three fictional endurance cars and seven courses: Clayridge, Laguna Seca,
+Spa-Francorchamps, Le Mans, Fuji, Portimão and Barcelona-Catalunya. Real-track
+geometry is derived from openly licensed GIS, not a laser scan. See
+[data attribution](data/tracks/ATTRIBUTION.md).
 
 ## Play
 Open the standalone release HTML in a modern WebGL2 browser, or run:
@@ -13,9 +14,11 @@ npm run dev
 ```
 Production: `npm run build && npm run preview`. Open the printed local URL.
 Use W/up for throttle, S/down for brake, A/D or arrows for steering, Q/E for
-manual shift, C for camera, R for recovery, Esc for pause. Touch controls and
-standard gamepad mapping are available. Choose class, circuit, race mode,
-weather and laps in the garage. Start audio by interacting with the game.
+manual shift, B to request a pit stop, C for camera, R for recovery, Esc for
+pause. Touch controls and standard gamepad mapping are available. Choose class,
+circuit, session mode, weather and laps in the garage. Pit lanes are synthetic
+corridors beside the start straight, not surveyed pit geometry. After a session,
+results can play a recorded replay. Start audio by interacting with the game.
 
 ## Verify
 ```sh
