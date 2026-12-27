@@ -1,6 +1,6 @@
 # DIAO Motorsport Simulator — WEC
 
-Original browser racing game, playable build v0.2.0 (2026-12-27).
+Original browser racing game, playable build v0.3.0 (2026-12-27).
 Three fictional endurance cars and seven courses: Clayridge, Laguna Seca,
 Spa-Francorchamps, Le Mans, Fuji, Portimão and Barcelona-Catalunya. Real-track
 geometry is derived from openly licensed GIS, not a laser scan. See
@@ -39,3 +39,28 @@ runs the same checks. See [test results](docs/TESTING.md).
 - [Third-party notices](THIRD-PARTY.md)
 No online server, full 6DOF physics, real vehicle calibration, official race
 regulations, pit lane or laser-scan claims. No source/assets from another game.
+
+## DIAO Cup
+Choose car, laps and AI level in the garage, then select DIAO CUP. The first
+start locks those choices. Seven rounds take you from Clayridge to Le Mans
+with preset weather and five AI drivers. This is an original game format.
+Overall points are 25/18/15/12/10/8 in simulation order at player finish.
+Running drivers retain their position at that instant. Ties use wins, then
+latest score, then stable grid order. A confirmed retirement from pause
+awards zero and scores the remaining field in current order.
+
+Restart retries the current round. Leaving from pause keeps it unscored.
+Finish or retire to save the result and unlock the next event. Open Cup
+standings after results or return via the garage. The last round displays
+the champion and disables further starts until a confirmed reset.
+Progress uses one local browser save per origin, without cloud sync or
+mid-race resume. Use one tab at a time. Browser storage for downloaded
+HTML can vary by file location and browser. Serve via Vite for a stable origin.
+
+Tests in tests/championship.test.js cover calendar, classification, save
+validation and scoring. tests/browser/cup.spec.js exercises the garage,
+retirement, reload and reset flow in Chromium.
+
+Low graphics now renders the 3D canvas at 75% of CSS width and height.
+Adaptive uses this fallback after sustained slow frames. HUD text stays
+at normal resolution. This trades image detail for fewer shaded pixels.
