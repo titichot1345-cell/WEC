@@ -8,3 +8,14 @@
 - Never commit secrets, private attachments, node_modules, generated browser binaries or credentials. No paid cloud service without consent.
 - Use locked dependencies, pinned CI actions, tests and npm audit. Inspect existing status and do not overwrite unrelated work.
 - Report in Thai, code in English. Report actual tests and outstanding limitations, not speculative completion.
+
+
+## Multi-agent collaboration (ChatGPT, Grok, Grok Build)
+- Treat GitHub as the shared source of truth; never assume another agent's unpushed workspace is visible.
+- Each agent works on a dedicated branch named `agent/<agent>/<short-task>` (for example `agent/grok/telemetry-review` or `agent/grok-build/pit-strategy`). Never work directly on `main` for feature changes.
+- Keep one active writer per file at a time. Split physics, race-control, track-data and UI changes into separate branches when possible.
+- Open a Pull Request for every change. Include task scope, root cause/design rationale, changed files, tests actually run, limitations, data provenance and license notes.
+- Require CI success and an independent review before merging. An agent must not approve or merge its own PR. Do not force-push, rewrite history, or merge unrelated work.
+- Resolve conflicts by fetching the latest `main`, rebasing/merging only the agent branch, rerunning affected tests, and updating the PR. Never overwrite another agent's changes to make a conflict disappear.
+- For vehicle physics, document coordinate conventions, SI units, sign conventions, fixed timestep, numerical stability evidence and regression tests. For race control, document state transitions and scenario tests. For telemetry, record source, license, sampling rate, units, synchronization, calibration method and residual/error metrics.
+- If a tool or agent cannot access GitHub, it must return a patch/diff and test evidence; do not claim the repository was updated.
