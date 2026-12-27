@@ -12,12 +12,13 @@
   <div id="scene-error" class="scene-error" hidden></div>
   <header id="menu-header" class="menu-header">
     <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div>DIAO <b>MOTORSPORT</b><small>SIMULATOR</small></div></div>
+    <button id="open-cup">DIAO CUP</button>
     <button id="open-settings" class="icon-button" aria-label="Open settings">⚙ <span>Settings</span></button>
   </header>
 
   <main id="menu" class="menu">
     <div class="menu-panel">
-      <p class="eyebrow"><span></span> RACE ENGINE // 0.2</p>
+      <p class="eyebrow"><span></span> RACE ENGINE // 0.3</p>
       <h1>THE <em>DRIVE.</em></h1>
       <p class="intro">Endurance spirit. Every metre counts.</p>
       <div class="section-label">01 <span>GARAGE</span></div>
@@ -73,11 +74,27 @@
     <p id="race-attribution" class="attribution hud-attribution"></p>
   </section>
 
+  <dialog id="cup" aria-labelledby="cup-title">
+    <div class="dialog-head">
+      <div><p class="eyebrow">WORLD CHAMPIONSHIP</p><h2 id="cup-title">DIAO CUP</h2></div>
+      <button id="close-cup" class="icon-button" aria-label="Close championship">×</button>
+    </div>
+    <div id="cup-info"></div>
+    <div class="cup-grid">
+      <section><h3>CALENDAR</h3><ol id="cup-events"></ol></section>
+      <section><h3>DRIVERS · WINS / PTS</h3><ol id="cup-board"></ol></section>
+    </div>
+    <p id="cup-rules"></p>
+    <p id="cup-storage" role="status"></p>
+    <button id="cup-start" class="primary"></button>
+    <button id="cup-reset" class="secondary">Reset championship</button>
+  </dialog>
   <div id="pause-overlay" class="overlay" hidden>
     <section class="dialog"><p class="eyebrow">SESSION CONTROL</p><h2>PAUSED</h2>
       <button id="resume-button" class="primary">RESUME <span>↗</span></button>
       <button id="restart-button" class="secondary">Restart session</button>
       <button id="pause-settings" class="secondary">Settings</button>
+      <button id="retire" class="secondary" hidden>Retire from round · 0 pts</button>
       <button id="quit-button" class="secondary">Back to garage</button>
     </section>
   </div>
@@ -93,7 +110,7 @@
     </section>
   </div>
   <div id="results-overlay" class="overlay" hidden>
-    <section class="dialog results-dialog"><p class="eyebrow">CHEQUERED FLAG</p><h2>RESULTS</h2><div id="results-summary"></div><div id="results-rows"></div><button id="results-restart" class="primary">RACE AGAIN <span>↗</span></button><button id="results-replay" class="secondary">Watch replay</button><button id="export-telemetry" class="secondary">Export telemetry CSV</button><button id="results-quit" class="secondary">Back to garage</button></section>
+    <section class="dialog results-dialog"><p class="eyebrow">CHEQUERED FLAG</p><h2>RESULTS</h2><div id="results-summary"></div><div id="cup-result" hidden></div><div id="results-rows"></div><button id="results-restart" class="primary">RACE AGAIN <span>↗</span></button><button id="results-replay" class="secondary">Watch replay</button><button id="export-telemetry" class="secondary">Export telemetry CSV</button><button id="results-quit" class="secondary">Back to garage</button></section>
   </div>
   <div id="replay-overlay" class="overlay" hidden>
     <section class="dialog"><p class="eyebrow">SESSION REPLAY</p><h2>REPLAY</h2><p id="replay-status" class="field-info">Recorded positions from the last session.</p><button id="replay-close" class="primary">BACK TO RESULTS <span>↗</span></button></section>

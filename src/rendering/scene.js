@@ -490,15 +490,14 @@ export class RaceScene {
   }
   setQuality(quality) {
     if (this.quality === quality) return;
-    this.quality = quality;
+    this.quality = quality; this.slowFrames = 0;
     this.applyQuality(quality);
   }
   applyQuality(quality) {
     if (this.effectiveQuality === quality) return;
     this.effectiveQuality = quality;
     const dpr = typeof devicePixelRatio === 'number' ? devicePixelRatio : 1;
-    const mobile = typeof innerWidth === 'number' && innerWidth < 760;
-    const ratio = quality === 'high' ? Math.min(1.5, dpr) : 1;
+    const ratio = quality === 'high' ? Math.min(1.5, dpr) : quality === 'low' ? .75 : 1;
     this.renderer.setPixelRatio(ratio);
     this.renderer.shadowMap.enabled = quality === 'high';
     this.sun.castShadow = quality === 'high';

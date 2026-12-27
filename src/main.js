@@ -1,3 +1,4 @@
+import {createCup} from './ui/championship.js';
 import './ui/style.css';
 import {createSimulation} from './core/simulation.js';
 import {RaceScene} from './rendering/scene.js';
@@ -34,19 +35,63 @@ function makeOptions(){vehicles.forEach((v,i)=>{const b=el('button',undefined,'c
 function updateMenu(reload){const v=vehicles[selectedCar],t=tracks[selectedTrack];[...$('car-options').children].forEach((b,i)=>{b.classList.toggle('selected',i===selectedCar);b.setAttribute('aria-pressed',String(i===selectedCar))});$('car-specs').replaceChildren(...[[Math.round(v.power)+' kW','POWER'],[v.mass+' kg','MASS'],[v.wheelbase+' m','WB']].map(([val,label])=>{const s=el('span');s.append(el('b',val),document.createTextNode(' '+label));return s}));$('track-info').textContent=(t.generatedLength/1000).toFixed(2)+' km · '+t.width+' m width · '+(t.country==='Fictional'?'Original course':'OSM / DEM estimate');$('preview-class').textContent=v.class;$('preview-name').textContent=v.name;$('preview-track').textContent=t.name;drawMap($('menu-map'),t);trackCredit($('menu-attribution'),t);if(reload&&scene){preview=createSimulation(t,v,{mode:'practice',opponents:0,laps:1,weather:$('weather-select').value});scene.load(preview)}}
 function soloMode(mode){return mode==='practice'||mode==='time-trial'||mode==='qualifying'}
 function raceOptions(){const mode=$('mode-select').value;return{laps:Number($('lap-select').value),opponents:soloMode(mode)?0:5,weather:$('weather-select').value,difficulty:Number($('difficulty-select').value),mode,autoShift:settings.autoShift,vehicles}}
-function startRace(){if(!scene)return;controls.clear();sim=createSimulation(tracks[selectedTrack],vehicles[selectedCar],raceOptions());scene.load(sim);view='race';paused=false;pendingShift=0;pitQueued=false;replayPose=null;acc=0;document.activeElement?.blur();last=performance.now();telemetry=[];telemetryElapsed=0;hudElapsed=0;lastImpact=0;$('menu').hidden=true;$('menu-header').hidden=true;$('pause-overlay').hidden=true;$('results-overlay').hidden=true;$('replay-overlay').hidden=true;$('hud').hidden=false;trackCredit($('race-attribution'),tracks[selectedTrack]);$('hud-track').textContent=tracks[selectedTrack].name.toUpperCase();$('race-message').textContent='';audio.start();applyPrefs();updateHud()}
-function backToGarage(){view='menu';paused=false;replayPose=null;audio.mute();controls.clear();$('hud').hidden=true;$('results-overlay').hidden=true;$('replay-overlay').hidden=true;$('pause-overlay').hidden=true;$('settings-overlay').hidden=true;$('menu').hidden=false;$('menu-header').hidden=false;updateMenu(true)}
+let cupEntry=null;
+const cup=createCup(()=>({
+  car:vehicles[selectedCar].id,laps:Number($('lap-select').value),
+  difficulty:Number($('difficulty-select').value),rounds:[]
+}),entry=>{
+  cupEntry={...entry,garageTrack:selectedTrack,garageCar:selectedCar};
+  selectedTrack=tracks.findIndex(t=>t.id===entry.track);
+  selectedCar=vehicles.findIndex(v=>v.id===entry.car);
+  startRace();
+});
+function startRace(){
+  if(!scene)return;
+  controls.clear();
+  const options=raceOptions();
+  if(cupEntry){
+    const {laps,weather,difficulty}=cupEntry;
+    Object.assign(options,{mode:'race',opponents:5,laps,weather,difficulty});
+  }
+  $('retire').hidden=!cupEntry;
+  sim=createSimulation(tracks[selectedTrack],vehicles[selectedCar],options);scene.load(sim);view='race';paused=false;pendingShift=0;pitQueued=false;replayPose=null;acc=0;document.activeElement?.blur();last=performance.now();telemetry=[];telemetryElapsed=0;hudElapsed=0;lastImpact=0;$('menu').hidden=true;$('menu-header').hidden=true;$('pause-overlay').hidden=true;$('results-overlay').hidden=true;$('replay-overlay').hidden=true;$('hud').hidden=false;trackCredit($('race-attribution'),tracks[selectedTrack]);$('hud-track').textContent=(cupEntry?'R'+(cupEntry.rounds.length+1)+' · ':'')+tracks[selectedTrack].name.toUpperCase();$('race-message').textContent='';audio.start();applyPrefs();updateHud()}
+function backToGarage(){
+  if(cupEntry){
+    selectedTrack=cupEntry.garageTrack;
+    selectedCar=cupEntry.garageCar;
+    cupEntry=null;
+  }
+  view='menu';paused=false;replayPose=null;audio.mute();controls.clear();$('hud').hidden=true;$('results-overlay').hidden=true;$('replay-overlay').hidden=true;$('pause-overlay').hidden=true;$('settings-overlay').hidden=true;$('menu').hidden=false;$('menu-header').hidden=false;updateMenu(true)}
 function updateLeaderboard(rows){const list=$('leaderboard-rows');list.replaceChildren();for(const r of rows.slice(0,6)){const row=el('div',undefined,'leader-row'+(r.player||r.id===sim.player.id?' player':''));row.append(el('span',String(r.position)),el('span',r.name),el('span',r.class||r.vehicle?.class||''));list.append(row)}}
 function updateHud(){if(!sim)return;const p=sim.player;const standing=sim.standings();const pos=standing.find(r=>r.id===p.id)?.position||1;$('hud-position').textContent=pos+'/'+sim.cars.length;$('hud-lap').textContent=p.lap+'/'+(sim.mode==='practice'?'∞':sim.lapTarget);$('hud-time').textContent=fmtTime(sim.time);$('hud-speed').textContent=Math.round(Math.abs(p.speed)*3.6);$('hud-gear').textContent=p.gear===0?'N':String(p.gear);$('hud-rpm').textContent=Math.round(p.rpm);$('hud-fuel').textContent=Number.isFinite(p.fuel)?p.fuel.toFixed(1)+'L':'—';$('hud-tire').textContent=Number.isFinite(p.tireTemp)?Math.round(p.tireTemp)+'°C':'—';$('rpm-fill').style.width=clamp(p.rpm/(p.vehicle.redlineRPM||8500)*100,0,100)+'%';$('throttle-fill').style.width=clamp((p.controls?.throttle||0)*100,0,100)+'%';$('brake-fill').style.width=clamp((p.controls?.brake||0)*100,0,100)+'%';$('hud-best').textContent='BEST '+fmtTime(p.bestLap);$('hud-weather').textContent=(sim.weather?.type||'dry').toUpperCase()+' · '+Math.round((sim.weather?.wetness||0)*100)+'% WET';$('hud-fps').textContent=Math.round(1000/Math.max(1,frameAvg))+' FPS';$('hud-pit').textContent=p.inPit?(p.pitServiced?'PIT EXIT':'IN PIT'):p.pitRequested?'PIT REQUESTED':'PIT READY';updateLeaderboard(standing);drawMap($('race-map'),tracks[selectedTrack],sim.cars);if((p.damage||0)>lastImpact+.02){$('race-message').textContent='CONTACT';lastImpact=p.damage;setTimeout(()=>{$('race-message').textContent=''},1500)}}
-function finish(){view='results';paused=true;audio.mute();controls.clear();const rows=sim.results();const p=rows.find(r=>r.id===sim.player.id);const quali=sim.mode==='qualifying';$('results-summary').textContent=quali?('BEST '+fmtTime(sim.player.bestLap)+'  ·  P'+(p?.position||1)):('P'+(p?.position||1)+'  /  '+rows.length+'  ·  '+fmtTime(p?.time??sim.time));$('results-rows').replaceChildren();for(const r of rows){const row=el('div',undefined,'result-row'+(r.id===sim.player.id?' player':''));row.append(el('span',String(r.position)),el('span',r.name),el('span',r.class||''),el('span',quali?fmtTime(r.bestLap):(r.finished?fmtTime(r.time):'L'+r.lap+' · running')));$('results-rows').append(row)}$('results-overlay').hidden=false}
+function finish(retired=false){
+  if(view!=='race')return;
+  $('pause-overlay').hidden=true;
+  $('hud').hidden=true;
+  $('cup-result').hidden=!cupEntry;
+  $('results-restart').textContent=cupEntry?'CUP STANDINGS  ↗':'RACE AGAIN  ↗';
+  view='results';paused=true;audio.mute();controls.clear();const rows=sim.results();
+  if(cupEntry)$('cup-result').textContent=cup.finish(cupEntry.track,rows,retired);
+  if(retired){
+    rows.push(rows.splice(rows.findIndex(r=>r.player),1)[0]);
+    rows.forEach((r,i)=>r.position=i+1);
+  }
+  const p=rows.find(r=>r.id===sim.player.id);const quali=sim.mode==='qualifying';$('results-summary').textContent=retired?'RETIRED':quali?('BEST '+fmtTime(sim.player.bestLap)+'  ·  P'+(p?.position||1)):('P'+(p?.position||1)+'  /  '+rows.length+'  ·  '+fmtTime(p?.time??sim.time));$('results-rows').replaceChildren();for(const r of rows){const row=el('div',undefined,'result-row'+(r.id===sim.player.id?' player':''));row.append(el('span',String(r.position)),el('span',r.name),el('span',r.class||''),el('span',retired&&r.player?'DNF':quali?fmtTime(r.bestLap):(r.finished?fmtTime(r.time):'L'+r.lap+' · running')));$('results-rows').append(row)}$('results-overlay').hidden=false}
 function sampleReplay(time){const frames=sim?.replay?.frames;if(!frames?.length)return null;let i=0;while(i<frames.length-1&&frames[i+1].t<time)i++;const a=frames[i],b=frames[Math.min(frames.length-1,i+1)],span=Math.max(1e-4,b.t-a.t),u=clamp((time-a.t)/span,0,1);const cars=a.cars.map((row,index)=>{const other=b.cars[index]||row;const heading=row[4]+Math.atan2(Math.sin(other[4]-row[4]),Math.cos(other[4]-row[4]))*u;return{id:row[0],x:row[1]+(other[1]-row[1])*u,z:row[2]+(other[2]-row[2])*u,y:row[3]+(other[3]-row[3])*u,heading,speed:row[5]+(other[5]-row[5])*u,gear:other[6],rpm:row[7]+(other[7]-row[7])*u,steerAngle:0,controls:{steer:0,brake:0,throttle:0},vehicle:sim.cars[index]?.vehicle||sim.player.vehicle}});return{track:sim.track,weather:sim.weather,cars,player:cars[0]}}
 function startReplay(){if(!sim?.replay?.frames?.length){notify('No replay recorded');return}view='replay';replayClock=sim.replay.frames[0].t;replayPose=sampleReplay(replayClock);$('results-overlay').hidden=true;$('replay-overlay').hidden=false;$('hud').hidden=false}
 function closeReplay(){view='results';replayPose=null;$('replay-overlay').hidden=true;$('results-overlay').hidden=false;$('hud').hidden=true}
 function record(){const p=sim.player;if(telemetry.length>=72000)return;telemetry.push([sim.time.toFixed(3),p.lap,p.speed.toFixed(3),Math.round(p.rpm),p.gear,p.x.toFixed(2),p.z.toFixed(2),Number(p.controls?.throttle||0).toFixed(2),Number(p.controls?.brake||0).toFixed(2),Number(sim.weather?.wetness||0).toFixed(2)])}
 function exportTelemetry(){const header='time_s,lap,speed_mps,rpm,gear,x_m,z_m,throttle,brake,wetness';const csv=[header,...telemetry.map(r=>r.join(','))].join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=el('a');a.href=url;a.download='diao-telemetry.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function tick(now){const real=Math.min((now-last)/1000,.25);last=now;frameAvg=frameAvg*.96+Math.max(1,real*1000)*.04;if(view==='menu'&&preview){scene.render(preview,real,'showcase',settings.quality)}else if(view==='replay'&&sim){replayClock+=real;const frames=sim.replay.frames;replayPose=sampleReplay(replayClock)||replayPose;if(replayPose)scene.render(replayPose,real,settings.camera,settings.quality);$('replay-status').textContent='Replay '+fmtTime(replayClock)+' / '+fmtTime(frames.at(-1)?.t||0);if(frames.length&&replayClock>=frames.at(-1).t)replayClock=frames[0].t}else if(sim){if(view==='race'&&!paused){const input=controls.read(settings.autoShift);if(pitQueued){input.pit=true;pitQueued=false}acc+=real;if(input.shift)pendingShift=input.shift;while(acc>=dt){sim.step(dt,{...input,shift:pendingShift,pit:input.pit});pendingShift=0;input.pit=false;acc-=dt}hudElapsed+=real;telemetryElapsed+=real;if(telemetryElapsed>=.1){record();telemetryElapsed=0}if(hudElapsed>=.11){updateHud();hudElapsed=0}audio.update(sim.player,sim.weather,settings.camera);if(sim.phase==='finished'||sim.player.finished){updateHud();finish()}}scene.render(sim,real,settings.camera,settings.quality)}requestAnimationFrame(tick)}
+function tick(now){const real=Math.min((now-last)/1000,.25);last=now;frameAvg=frameAvg*.96+Math.max(1,real*1000)*.04;if(view==='menu'&&preview){if(!$('cup').open)scene.render(preview,real,'showcase',settings.quality)}else if(view==='replay'&&sim){replayClock+=real;const frames=sim.replay.frames;replayPose=sampleReplay(replayClock)||replayPose;if(replayPose)scene.render(replayPose,real,settings.camera,settings.quality);$('replay-status').textContent='Replay '+fmtTime(replayClock)+' / '+fmtTime(frames.at(-1)?.t||0);if(frames.length&&replayClock>=frames.at(-1).t)replayClock=frames[0].t}else if(sim){if(view==='race'&&!paused){const input=controls.read(settings.autoShift);if(pitQueued){input.pit=true;pitQueued=false}acc+=real;if(input.shift)pendingShift=input.shift;while(acc>=dt){sim.step(dt,{...input,shift:pendingShift,pit:input.pit});pendingShift=0;input.pit=false;acc-=dt}hudElapsed+=real;telemetryElapsed+=real;if(telemetryElapsed>=.1){record();telemetryElapsed=0}if(hudElapsed>=.11){updateHud();hudElapsed=0}audio.update(sim.player,sim.weather,settings.camera);if(sim.phase==='finished'||sim.player.finished){updateHud();finish()}}scene.render(sim,real,settings.camera,settings.quality)}requestAnimationFrame(tick)}
 function listen(id,fn){$(id).addEventListener('click',fn)}
-listen('start-race',startRace);listen('open-settings',showSettings);listen('pause-settings',showSettings);listen('close-settings',()=>closeSettings(false));listen('save-settings',()=>closeSettings(true));listen('camera-button',cycleCamera);listen('pause-button',togglePause);listen('resume-button',togglePause);listen('restart-button',startRace);listen('quit-button',backToGarage);listen('reset-button',resetCar);listen('pit-button',requestPit);listen('touch-pit',requestPit);listen('results-restart',startRace);listen('results-replay',startReplay);listen('replay-close',closeReplay);listen('results-quit',backToGarage);listen('export-telemetry',exportTelemetry);
+listen('start-race',startRace);listen('open-settings',showSettings);listen('pause-settings',showSettings);listen('close-settings',()=>closeSettings(false));listen('save-settings',()=>closeSettings(true));listen('camera-button',cycleCamera);listen('pause-button',togglePause);listen('resume-button',togglePause);listen('restart-button',startRace);listen('quit-button',backToGarage);listen('reset-button',resetCar);listen('pit-button',requestPit);listen('touch-pit',requestPit);listen('retire',()=>{
+  if(cupEntry && paused && confirm('Retire with zero points and advance to the next round?'))finish(true);
+});
+listen('results-restart',()=>{
+  if(!cupEntry)return startRace();
+  backToGarage();
+  cup.show();
+});listen('results-replay',startReplay);listen('replay-close',closeReplay);listen('results-quit',backToGarage);listen('export-telemetry',exportTelemetry);
 $('volume-slider').addEventListener('input',e=>{$('volume-output').value=e.target.value+'%'});
 $('weather-select').addEventListener('change',()=>{if(view==='menu')updateMenu(true)});
 $('mode-select').addEventListener('change',()=>{const mode=$('mode-select').value;$('difficulty-select').disabled=soloMode(mode);$('lap-select').disabled=mode==='practice'});
