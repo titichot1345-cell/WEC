@@ -32,6 +32,8 @@ export class Controls {
       const down=gp.buttons.map(b=>b.pressed);if(down[4]&&!this.lastButtons[4])this.shift=-1;if(down[5]&&!this.lastButtons[5])this.shift=1;if(down[9]&&!this.lastButtons[9])this.actions.pause?.();if(down[3]&&!this.lastButtons[3])this.actions.camera?.();this.lastButtons=down;
     } else this.lastButtons=[];
     const shift=this.shift;this.shift=0;
-    return {throttle,brake,steer,shift,autoShift};
+    // Solver heading increases toward driver-left (+X when facing +Z).
+    // Devices report right-positive; convert once, leaving AI/pit commands unchanged.
+    return {throttle,brake,steer:steer===0?0:-steer,shift,autoShift};
   }
 }
