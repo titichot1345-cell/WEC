@@ -99,7 +99,65 @@ export function createTrack(spec) {
     minZ:Math.min(b.minZ,p.z),maxZ:Math.max(b.maxZ,p.z),
     minY:Math.min(b.minY,p.y),maxY:Math.max(b.maxY,p.y)
   }),{minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity,minY:Infinity,maxY:-Infinity});
+  const pit=buildPit({sample,width:spec.width,length,status:spec.pitLaneStatus});
   return {id:spec.id,name:spec.name,description:spec.description,source:spec.source,license:spec.license,
     accuracy:spec.accuracy,officialLength:spec.officialLength,width:spec.width,length,points,bounds,
-    barrierOffset:spec.width/2+4,sample,project };
+    barrierOffset:spec.width/2+4,sample,project,pit };
+}
+
+function buildPit(track){
+  // Playable pit corridor offset from the start straight. Not a surveyed pit lane.
+  const entryBack=150, exitAhead=210, spacing=4;
+  const span=entryBack+exitAhead;
+  const count=Math.max(8,Math.ceil(span/spacing));
+  const lane=track.width/2+9.5;
+  const points=[];
+  for(let i=0;i<=count;i++){
+    const t=i/count;
+    const along=-entryBack+span*t;
+    const p=track.sample(along);
+    const blend=t<0.14?t/0.14:t>0.86?(1-t)/0.14:1;
+    const offset=track.width/2+1.4+blend*(lane-(track.width/2+1.4));
+    points.push({
+      x:p.x+Math.cos(p.heading)*offset,
+      z:p.z-Math.sin(p.heading)*offset,
+      y:p.y, heading:p.heading, distance:t*span
+    });
+  }
+  let pitLength=0;
+  const segments=[];
+  for(let i=0;i<points.length-1;i++){
+    const a=points[i], b=points[i+1];
+    const dx=b.x-a.x, dz=b.z-a.z, len=Math.hypot(dx,dz)||1e-6;
+    segments.push({a,b,dx,dz,len,start:pitLength,heading:Math.atan2(dx,dz)});
+    pitLength+=len;
+    points[i].distance=segments[i].start;
+  }
+  points.at(-1).distance=pitLength;
+  const samplePit=distance=>{
+    const d=Math.max(0,Math.min(pitLength,distance));
+    let index=segments.length-1;
+    for(let i=0;i<segments.length;i++) if(segments[i].start+segments[i].len>=d){index=i;break;}
+    const s=segments[index], t=Math.max(0,Math.min(1,(d-s.start)/s.len));
+    return {x:lerp(s.a.x,s.b.x,t),z:lerp(s.a.z,s.b.z,t),y:lerp(s.a.y,s.b.y,t),
+      heading:s.heading,distance:d,index,width:8};
+  };
+  const projectPit=(x,z)=>{
+    let best=Infinity, bestIndex=0, bestT=0;
+    for(let i=0;i<segments.length;i++){
+      const s=segments[i];
+      const t=Math.max(0,Math.min(1,((x-s.a.x)*s.dx+(z-s.a.z)*s.dz)/(s.len*s.len)));
+      const ex=x-(s.a.x+t*s.dx), ez=z-(s.a.z+t*s.dz), d2=ex*ex+ez*ez;
+      if(d2<best){best=d2;bestIndex=i;bestT=t;}
+    }
+    const s=segments[bestIndex], px=lerp(s.a.x,s.b.x,bestT), pz=lerp(s.a.z,s.b.z,bestT);
+    const offset=(x-px)*Math.cos(s.heading)-(z-pz)*Math.sin(s.heading);
+    return {x:px,z:pz,y:lerp(s.a.y,s.b.y,bestT),distance:s.start+s.len*bestT,heading:s.heading,
+      index:bestIndex,offset,width:8,normalX:Math.cos(s.heading),normalZ:-Math.sin(s.heading)};
+  };
+  return {points,segments,length:pitLength,width:8,speedLimit:22.2,
+    entryWindow:28, exitDistance:exitAhead-12,
+    boxStart:pitLength*0.46, boxEnd:pitLength*0.58,
+    status:track.status||'Estimated synthetic pit corridor; not surveyed.',
+    sample:samplePit, project:projectPit};
 }

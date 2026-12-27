@@ -10,6 +10,7 @@ export class Controls {
       if(e.code==='KeyC')actions.camera?.();
       if(e.code==='Escape'||e.code==='KeyP')actions.pause?.();
       if(e.code==='KeyR')actions.reset?.();
+      if(e.code==='KeyB')actions.pit?.();
     };
     this.onUp=e=>this.keys.delete(e.code);
     this.clear=()=>{this.keys.clear();this.held.clear();this.shift=0;root.querySelectorAll('.active').forEach(b=>b.classList.remove('active'));};

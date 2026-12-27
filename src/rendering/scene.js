@@ -24,7 +24,8 @@ function geometryMesh(vertices, colors, indices, mat) {
 }
 
 function trackSamples(track) {
-  const count = Math.max(40, Math.ceil(track.length / 2.8));
+  const spacing = track.length > 6000 ? 7.5 : track.length > 2500 ? 5.2 : 3.2;
+  const count = Math.max(40, Math.ceil(track.length / spacing));
   return Array.from({ length: count + 1 }, (_, index) => {
     const s = index * track.length / count;
     const p = track.sample(s % track.length);
@@ -182,10 +183,11 @@ function seededTerrain(track, samples, root) {
   const minZ = Math.min(...zValues) - 200, maxZ = Math.max(...zValues) + 200;
   const minY = Math.min(...samples.map(p => p.y));
   const dX = maxX - minX, dZ = maxZ - minZ;
-  const cols = clamp(Math.ceil(dX / 21), 30, 130);
-  const rows = clamp(Math.ceil(dZ / 21), 30, 130);
+  const step = Math.max(dX, dZ) > 2800 ? 48 : 28;
+  const cols = clamp(Math.ceil(dX / step), 20, 72);
+  const rows = clamp(Math.ceil(dZ / step), 20, 72);
   // Approximate landscaped terrain only. Track heights and barriers come from simulation samples.
-  const refs = samples.filter((_, i) => i % 4 === 0);
+  const refs = samples.filter((_, i) => i % (samples.length > 1800 ? 10 : 6) === 0);
   const vertices = [], indices = [], colors = [];
   const baseColor = new THREE.Color('#6b9c63'), noiseColor = new THREE.Color('#94b977');
   for (let iz = 0; iz <= rows; iz++) {
@@ -308,13 +310,29 @@ function trackMeshes(track, root) {
   }
   root.add(gantry);
   addVegetation(points, root, track);
+  if (track.pit?.points?.length > 2) {
+    const pitPoints = track.pit.points.map(p => ({ ...p, width: track.pit.width }));
+    const pitMat = new THREE.MeshStandardMaterial({ color: '#6d7178', roughness: .9, side: THREE.DoubleSide });
+    root.add(ribbon(pitPoints, p => -p.width / 2, p => p.width / 2, () => .04, () => .04, pitMat));
+    const box = track.pit.sample((track.pit.boxStart + track.pit.boxEnd) / 2);
+    const bay = boxMesh(3.2, .05, 7.2, sideMat('#d8c27a'), 0, 0, 0);
+    bay.position.set(box.x, box.y + .06, box.z);
+    bay.rotation.y = box.heading;
+    bay.castShadow = false;
+    root.add(bay);
+  }
   return { roadMat, road, points };
+}
+
+function boxMesh(w, h, d, mat, x, y, z) {
+  return box(w, h, d, mat, x, y, z);
 }
 
 function addVegetation(points, root, track) {
   const random = seeded(372831);
   const treePoints = [];
-  for (let i = 0; i < points.length - 1; i += 13) {
+  const stride = points.length > 1800 ? 22 : 15;
+  for (let i = 0; i < points.length - 1; i += stride) {
     const p = points[i];
     for (const side of [-1, 1]) {
       const offset = side * (p.width / 2 + 10 + random() * 9);
@@ -422,7 +440,7 @@ const dryRoad = new THREE.Color('#d9dbe0'), wetRoad = new THREE.Color('#929fa8')
 export class RaceScene {
   constructor(canvas) {
     this.canvas = canvas;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
@@ -438,14 +456,14 @@ export class RaceScene {
     this.sun = new THREE.DirectionalLight('#fff2d6', 2.6);
     this.sun.castShadow = true;
     Object.assign(this.sun.shadow.camera, { left: -46, right: 46, top: 46, bottom: -46, near: .5, far: 160 });
-    this.sun.shadow.mapSize.set(1024, 1024);
+    this.sun.shadow.mapSize.set(512, 512);
     this.sun.shadow.normalBias = .022;
     this.sun.shadow.bias = -.00025;
     this.scene.add(this.ambient, this.sun, this.sun.target);
     this.world = null; this.models = new Map(); this.time = 0; this.mode = null;
     this.cameraTarget = new THREE.Vector3();
     this.desiredCamera = new THREE.Vector3(); this.desiredTarget = new THREE.Vector3();
-    this.quality = null; this.frameMs = 16.7;
+    this.quality = null; this.frameMs = 16.7; this.slowFrames = 0; this.effectiveQuality = null;
     this.rain = makeRain(); this.scene.add(this.rain.mesh);
     this.resize();
   }
@@ -473,12 +491,17 @@ export class RaceScene {
   setQuality(quality) {
     if (this.quality === quality) return;
     this.quality = quality;
+    this.applyQuality(quality);
+  }
+  applyQuality(quality) {
+    if (this.effectiveQuality === quality) return;
+    this.effectiveQuality = quality;
     const dpr = typeof devicePixelRatio === 'number' ? devicePixelRatio : 1;
     const mobile = typeof innerWidth === 'number' && innerWidth < 760;
-    const ratio = quality === 'low' ? Math.min(1, dpr) : quality === 'high' ? Math.min(1.7, dpr) :
-      Math.min(mobile ? 1.15 : 1.35, dpr);
+    const ratio = quality === 'high' ? Math.min(1.5, dpr) : 1;
     this.renderer.setPixelRatio(ratio);
-    this.renderer.shadowMap.enabled = quality !== 'low';
+    this.renderer.shadowMap.enabled = quality === 'high';
+    this.sun.castShadow = quality === 'high';
     this.resize();
   }
   updateWeather(sim) {
@@ -548,6 +571,10 @@ export class RaceScene {
     dt = clamp(Number(dt) || 0, 0, .25);
     this.time += dt;
     if (dt > .0001) this.frameMs = lerp(this.frameMs, dt * 1000, .07);
+    if (quality === 'auto') {
+      this.slowFrames = this.frameMs > 24 ? this.slowFrames + 1 : Math.max(0, this.slowFrames - 1);
+      if (this.slowFrames > 18) this.applyQuality('low');
+    }
     for (const car of sim.cars) {
       const model = this.models.get(car.id);
       if (!model) continue;

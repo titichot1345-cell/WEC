@@ -107,13 +107,59 @@ describe('confidence on sourced circuits',()=>{
   });
 });
 
+describe('pit lane, modes and replay',()=>{
+  it('builds a pit corridor and services a stopped car',()=>{
+    const sim=createSimulation(fixture,vehicles[0],{opponents:0,laps:1});
+    expect(sim.track.pit.length).toBeGreaterThan(200);
+    const pit=sim.track.pit;
+    const box=pit.sample((pit.boxStart+pit.boxEnd)/2);
+    sim.player.inPit=true;
+    sim.player.x=box.x;sim.player.z=box.z;sim.player.y=box.y;sim.player.heading=box.heading;
+    sim.player.speed=0;sim.player.pitDistance=box.distance;sim.player.fuel=4;sim.player.tireWear=.4;sim.player.damage=.5;
+    held(sim,3.4,{brake:1});
+    expect(sim.player.pitServiced).toBe(true);
+    expect(sim.player.fuel).toBeGreaterThan(vehicles[0].fuelCapacity-0.05);
+    expect(sim.player.tireWear).toBeLessThan(.01);
+    expect(sim.player.damage).toBeLessThan(.5);
+  });
+  it('enters the pit lane when a stop is requested near the start line',()=>{
+    const sim=createSimulation(fixture,vehicles[0],{opponents:0,laps:1});
+    const d=sim.track.length-10;
+    const p=sim.track.sample(d);
+    sim.player.x=p.x;sim.player.z=p.z;sim.player.y=p.y;sim.player.heading=p.heading;
+    sim.player.trackDistance=d;sim.player.progress=d;sim.player.projection=p.index;
+    sim.requestPit();
+    sim.step(FIXED_DT,{brake:1});
+    expect(sim.player.inPit).toBe(true);
+    expect(sim.player.pitDistance).toBeGreaterThanOrEqual(0);
+  });
+  it('records replay frames and classifies qualifying by best lap',()=>{
+    const sim=createSimulation(fixture,vehicles[1],{mode:'qualifying',laps:1,opponents:0});
+    expect(sim.cars).toHaveLength(1);
+    held(sim,2,{throttle:.4});
+    expect(sim.replay.frames.length).toBeGreaterThan(5);
+    expect(sim.replay.frames[0].cars[0][0]).toBe('player');
+    sim.player.bestLap=41.2;
+    expect(sim.standings()[0].bestLap).toBe(41.2);
+  });
+  it('uses faster wear in endurance than in a dry race',()=>{
+    const race=createSimulation(fixture,vehicles[0],{mode:'race',opponents:0});
+    const enduro=createSimulation(fixture,vehicles[0],{mode:'endurance',opponents:0});
+    held(race,2,{throttle:1});
+    held(enduro,2,{throttle:1});
+    expect(enduro.player.tireWear).toBeGreaterThan(race.player.tireWear);
+    expect(enduro.player.fuel).toBeLessThan(race.player.fuel);
+  });
+});
+
 describe('real-source multi-class regression',()=>{
   const tracks=JSON.parse(readFileSync(new URL('../data/tracks/catalog.json', import.meta.url),'utf8'));
-  for (const id of ['laguna-seca','spa']) {
+  for (const id of ['laguna-seca','spa','fuji','portimao','catalunya','le-mans']) {
     it(id+' supports complete multi-class laps in rain',()=>{
       const track=tracks.find(t=>t.id===id);
       const sim=createSimulation(track,vehicles[0],{opponents:3,laps:1,weather:'rain'});
-      for(let i=0;i<350/FIXED_DT;i++){
+      const budget=Math.max(350, track.generatedLength/12);
+      for(let i=0;i<budget/FIXED_DT;i++){
         sim.step(FIXED_DT,{});
         if(sim.cars.slice(1).every(c=>c.finished))break;
       }
