@@ -26,7 +26,16 @@ export class Controls {
   read(autoShift) {
     const held=new Set([...this.keys].map(k=>MAP[k]).filter(Boolean).concat([...this.held.values()]));
     let throttle=held.has('throttle')?1:0,brake=held.has('brake')?1:0,steer=Number(held.has('right'))-Number(held.has('left'));
-    const pads=navigator.getGamepads?.()||[];
+    // An embedding page may deny gamepad access even when the API exists.
+    let pads = [];
+    if (!this.gamepadDenied) {
+      try {
+        pads = navigator.getGamepads?.() || [];
+      } catch (error) {
+        if (error.name !== 'SecurityError') throw error;
+        this.gamepadDenied = true;
+      }
+    }
     const gp=[...pads].find(p=>p?.connected);
     if(gp){const axis=gp.axes[0]??0;if(Math.abs(axis)>.14)steer=axis;throttle=Math.max(throttle,gp.buttons[7]?.value||0);brake=Math.max(brake,gp.buttons[6]?.value||0);
       const down=gp.buttons.map(b=>b.pressed);if(down[4]&&!this.lastButtons[4])this.shift=-1;if(down[5]&&!this.lastButtons[5])this.shift=1;if(down[9]&&!this.lastButtons[9])this.actions.pause?.();if(down[3]&&!this.lastButtons[3])this.actions.camera?.();this.lastButtons=down;
