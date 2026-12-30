@@ -56,7 +56,12 @@ export class Controls {
       if (previous && previous.index === gp.index && previous.id === gp.id) {
         if (down[4] && !previous.down[4]) this.shift = -1;
         if (down[5] && !previous.down[5]) this.shift = 1;
-        if (down[9] && !previous.down[9]) this.actions.pause?.();
+        if (down[9] && !previous.down[9]) {
+          this.actions.pause?.();
+          // Pausing the race calls clear() synchronously. Discard the whole
+          // sampled frame, including buttons and axes read before that reset.
+          if (!this.lastPad) return { throttle: 0, brake: 0, steer: 0, shift: 0, autoShift };
+        }
         if (down[3] && !previous.down[3]) this.actions.camera?.();
       }
     } else {

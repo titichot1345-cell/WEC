@@ -94,3 +94,28 @@ test('browser shortcuts leave race controls alone', () => {
   key('KeyC');
   expect(actions.camera).toHaveBeenCalledOnce();
 });
+
+test('a pause that clears controls cancels same-frame commands and isolates a swapped pad', () => {
+  const { controls, pads, actions } = setup();
+  // The real pause callback synchronously clears the current input frame.
+  actions.pause.mockImplementation(controls.clear);
+  pads.push(pad(0));
+  controls.read(false);
+  key('KeyA');
+  pads[0] = pad(0, [3, 5, 9]);
+  const paused = controls.read(false);
+  expect(actions.pause).toHaveBeenCalledOnce();
+  expect(actions.camera).not.toHaveBeenCalled();
+  expect(paused).toEqual({ throttle: 0, brake: 0, steer: 0, shift: 0, autoShift: false });
+
+  pads[0] = pad(0, [3, 4, 9], 'another model');
+  controls.clear(); // resume
+  expect(controls.read(false)).toMatchObject({ shift: 0, throttle: 0.6, steer: -0.5 });
+  expect(actions.camera).not.toHaveBeenCalled();
+  expect(actions.pause).toHaveBeenCalledOnce();
+  pads[0] = pad(0, [], 'another model');
+  controls.read(false);
+  pads[0] = pad(0, [3, 4], 'another model');
+  expect(controls.read(false).shift).toBe(-1);
+  expect(actions.camera).toHaveBeenCalledOnce();
+});

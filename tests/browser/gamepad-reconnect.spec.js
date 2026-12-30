@@ -4,7 +4,7 @@ test('reconnected triggers drive immediately but held buttons need a fresh press
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(() => {
-    window.padState = { connected: false, buttonsHeld: false, reads: 0 };
+    window.padState = { connected: false, buttonsHeld: false, reads: 0, id: 'test' };
     Object.defineProperty(navigator, 'getGamepads', {
       value() {
         const state = window.padState;
@@ -14,7 +14,7 @@ test('reconnected triggers drive immediately but held buttons need a fresh press
           pressed: index === 7 || (state.buttonsHeld && (index === 3 || index === 9)),
           value: Number(index === 7)
         }));
-        return [null, { connected: true, index: 1, id: 'test', axes: [0], buttons }];
+        return [null, { connected: true, index: 1, id: state.id, axes: [0], buttons }];
       }
     });
   });
@@ -41,5 +41,18 @@ test('reconnected triggers drive immediately but held buttons need a fresh press
   await page.waitForFunction(() => window.padState.reads > 0);
   await page.evaluate(() => { window.padState.buttonsHeld = true; });
   await expect(page.locator('#pause-overlay')).toBeVisible();
+  await expect(camera).toHaveText(view);
+  // While paused the game does not poll. Replace the pad in the same slot,
+  // keeping both pause and camera held across the first resumed frames.
+  await page.evaluate(() => Object.assign(window.padState, { id: 'replacement', reads: 0 }));
+  await page.locator('#resume-button').click();
+  await page.waitForFunction(() => window.padState.reads >= 2);
+  await expect(page.locator('#pause-overlay')).toBeHidden();
+  await expect(camera).toHaveText(view);
+  await page.evaluate(() => Object.assign(window.padState, { buttonsHeld: false, reads: 0 }));
+  await page.waitForFunction(() => window.padState.reads > 0);
+  await page.evaluate(() => { window.padState.buttonsHeld = true; });
+  await expect(page.locator('#pause-overlay')).toBeVisible();
+  await expect(camera).toHaveText(view);
   expect(errors).toEqual([]);
 });
