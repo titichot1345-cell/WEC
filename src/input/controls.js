@@ -2,15 +2,24 @@ const MAP={ArrowUp:'throttle',KeyW:'throttle',ArrowDown:'brake',KeyS:'brake',Spa
 export class Controls {
   constructor(root,actions) {
     this.keys=new Set(); this.held=new Map(); this.shift=0; this.actions=actions; this.lastPad=null;
+    const hud = root.closest('#hud');
+    const overlays = [...root.ownerDocument.querySelectorAll('.overlay')];
+    // Pause can be toggled from its own panel, never through a nested dialog.
+    const canDrive = (allowPause = false) => !document.hidden && !hud.hidden &&
+      overlays.every(panel => panel.hidden || (allowPause && panel.id === 'pause-overlay'));
     this.onKey=(e)=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName))return;
       if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey)return;
+      if (e.code === 'Escape' || e.code === 'KeyP') {
+        if (!e.repeat && canDrive(true)) actions.pause?.();
+        return;
+      }
+      if (!canDrive()) return;
       if(MAP[e.code]) e.preventDefault();
       if(e.repeat)return;
       if(MAP[e.code]) this.keys.add(e.code);
       if(e.code==='KeyQ')this.shift=-1;
       if(e.code==='KeyE')this.shift=1;
       if(e.code==='KeyC')actions.camera?.();
-      if(e.code==='Escape'||e.code==='KeyP')actions.pause?.();
       if(e.code==='KeyR')actions.reset?.();
       if(e.code==='KeyB')actions.pit?.();
     };
@@ -22,11 +31,11 @@ export class Controls {
     });
     document.addEventListener('visibilitychange',()=>{if(document.hidden)this.clear()});
     root.querySelectorAll('[data-hold]').forEach(button=>{
-      button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);this.held.set(e.pointerId,button.dataset.hold);button.classList.add('active');});
+      button.addEventListener('pointerdown',e=>{if(!canDrive())return;e.preventDefault();button.setPointerCapture(e.pointerId);this.held.set(e.pointerId,button.dataset.hold);button.classList.add('active');});
       const end=e=>{this.held.delete(e.pointerId);if(![...this.held.values()].includes(button.dataset.hold))button.classList.remove('active')};
       button.addEventListener('pointerup',end);button.addEventListener('pointercancel',end);button.addEventListener('lostpointercapture',end);
     });
-    root.querySelectorAll('[data-shift]').forEach(button=>button.addEventListener('pointerdown',e=>{e.preventDefault();this.shift=Number(button.dataset.shift)}));
+    root.querySelectorAll('[data-shift]').forEach(button=>button.addEventListener('pointerdown',e=>{if(!canDrive())return;e.preventDefault();this.shift=Number(button.dataset.shift)}));
   }
   read(autoShift) {
     const held=new Set([...this.keys].map(k=>MAP[k]).filter(Boolean).concat([...this.held.values()]));

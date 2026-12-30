@@ -5,12 +5,23 @@ afterEach(() => vi.unstubAllGlobals());
 
 function setup() {
   const pads = [];
-  const actions = { pause: vi.fn(), camera: vi.fn(), reset: vi.fn() };
+  const actions = { pause: vi.fn(), camera: vi.fn(), reset: vi.fn(), pit: vi.fn() };
   vi.stubGlobal('window', new EventTarget());
   vi.stubGlobal('document', new EventTarget());
   vi.stubGlobal('navigator', { getGamepads: () => pads });
-  const controls = new Controls({ querySelectorAll: () => [] }, actions);
-  return { controls, pads, actions };
+  const hud = { hidden: false };
+  const pause = { id: 'pause-overlay', hidden: true };
+  const settings = { id: 'settings-overlay', hidden: true };
+  const pedal = Object.assign(new EventTarget(), { dataset: { hold: 'throttle' },
+    classList: { add: vi.fn(), remove: vi.fn() }, setPointerCapture: vi.fn() });
+  const shift = Object.assign(new EventTarget(), { dataset: { shift: '1' } });
+  const root = {
+    closest: () => hud,
+    ownerDocument: { querySelectorAll: () => [pause, settings] },
+    querySelectorAll: selector => ({ '[data-hold]': [pedal], '[data-shift]': [shift] })[selector] ?? []
+  };
+  const controls = new Controls(root, actions);
+  return { controls, pads, actions, hud, pause, settings, pedal, shift };
 }
 
 function pad(index, pressed = [], id = 'standard') {
@@ -118,4 +129,50 @@ test('a pause that clears controls cancels same-frame commands and isolates a sw
   pads[0] = pad(0, [3, 4], 'another model');
   expect(controls.read(false).shift).toBe(-1);
   expect(actions.camera).toHaveBeenCalledOnce();
+});
+
+test('pause blocks camera, shifts and throttle but leaves resume and menu buttons usable', () => {
+  const { controls, actions, pause } = setup();
+  pause.hidden = false;
+  for (const code of ['KeyC', 'KeyE', 'KeyW', 'KeyR', 'KeyB']) key(code);
+  const space = Object.assign(new Event('keydown', { cancelable: true }), { code: 'Space' });
+  window.dispatchEvent(space);
+  expect(space.defaultPrevented).toBe(false);
+  expect(actions.pit).not.toHaveBeenCalled();
+  expect(actions.camera).not.toHaveBeenCalled();
+  expect(actions.reset).not.toHaveBeenCalled();
+  expect(controls.read(false)).toMatchObject({ throttle: 0, brake: 0, shift: 0 });
+  key('Escape');
+  expect(actions.pause).toHaveBeenCalledOnce();
+  pause.hidden = true;
+  key('KeyW', { repeat: true });
+  expect(controls.read(false).throttle).toBe(0);
+  key('KeyC');
+  key('KeyE');
+  expect(actions.camera).toHaveBeenCalledOnce();
+  expect(controls.read(false).shift).toBe(1);
+});
+
+test('garage and settings reject mouse or touch driving commands', () => {
+  const { controls, actions, hud, settings, pedal, shift } = setup();
+  function press() {
+    for (const button of [pedal, shift]) {
+      button.dispatchEvent(Object.assign(new Event('pointerdown', { cancelable: true }), { pointerId: 3 }));
+    }
+    key('KeyC');
+  }
+  hud.hidden = true;
+  press();
+  expect(controls.read(false)).toMatchObject({ throttle: 0, shift: 0 });
+  hud.hidden = false;
+  settings.hidden = false;
+  key('KeyP');
+  expect(actions.pause).not.toHaveBeenCalled();
+  press();
+  expect(controls.read(false)).toMatchObject({ throttle: 0, shift: 0 });
+  expect(actions.camera).not.toHaveBeenCalled();
+  expect(pedal.setPointerCapture).not.toHaveBeenCalled();
+  settings.hidden = true;
+  press();
+  expect(controls.read(false)).toMatchObject({ throttle: 1, shift: 1 });
 });
