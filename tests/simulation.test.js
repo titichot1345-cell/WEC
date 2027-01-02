@@ -170,3 +170,30 @@ describe('real-source multi-class regression',()=>{
     });
   }
 });
+
+describe('pit exit race distance', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../data/tracks/catalog.json', import.meta.url),'utf8'));
+  for (const spec of catalog) it(spec.id + ' counts the next lap at the line', () => {
+    const sim = createSimulation(spec,vehicles[0],{opponents:0,laps:3});
+    const {player:c,track:t} = sim;
+    const move = p => Object.assign(c,{x:p.x,y:p.y,z:p.z,heading:p.heading,speed:0});
+    const d = t.length-10;
+    move(t.sample(d));
+    Object.assign(c,{trackDistance:d,progress:d,projection:t.sample(d).index});
+    sim.requestPit();
+    sim.step(FIXED_DT,{brake:1});
+    expect(c.inPit).toBe(true);
+    move(t.pit.sample(t.pit.length-.1));
+    sim.step(FIXED_DT,{brake:1});
+    expect(c.inPit).toBe(false);
+    expect(c.lapCrossings).toBe(1);
+    expect(c.progress).toBeCloseTo(t.length+c.trackDistance,3);
+    // Advance to just before the next line without running a whole race.
+    const before=t.sample(t.length-1);
+    move(before);
+    Object.assign(c,{trackDistance:before.distance,projection:before.index,progress:c.progress+t.length-1-c.trackDistance});
+    move(t.sample(1));
+    sim.step(FIXED_DT,{brake:1});
+    expect(c.lapCrossings).toBe(2);
+  });
+});

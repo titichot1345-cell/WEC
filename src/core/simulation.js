@@ -302,7 +302,7 @@ function leavePit(car,track){
   car.projection=point.index;car.trackDistance=point.distance;
   car.lateralSpeed=0;car.yawRate=0;
   if(car.pitEnteredDistance>track.length/2){
-    car.progress=Math.max(car.progress,track.length*(car.lapCrossings+1)+0.05);
+    car.progress=Math.max(car.progress,track.length*(car.lapCrossings+1)+point.distance);
   }else{
     car.progress=Math.max(car.progress,car.lapCrossings*track.length+point.distance);
   }
